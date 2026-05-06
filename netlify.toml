@@ -1,0 +1,26 @@
+# Netlify config — required for Decap CMS via Git Gateway + Netlify Identity
+
+[build]
+  publish = "."
+  command = ""
+
+# Inject the Netlify Identity widget into every page so users stay logged in.
+# (We already include the widget on /admin/index.html; this header keeps it
+# enabled site-wide if you want a login button anywhere.)
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+
+# JSON content + uploads should be served fresh, not stale-cached
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

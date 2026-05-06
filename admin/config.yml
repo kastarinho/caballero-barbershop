@@ -1,0 +1,104 @@
+# =====================================================================
+# Decap CMS configuration — Caballero Barbershop
+# ---------------------------------------------------------------------
+# Auth: Netlify Identity + Git Gateway (no separate OAuth app needed).
+# To run locally without Netlify, swap `backend.name` to `proxy` and
+# run `npx decap-server` in another terminal — see setup notes.
+# =====================================================================
+
+backend:
+  name: git-gateway
+  branch: main             # change if your default branch is different
+  commit_messages:
+    create: 'cms: create {{collection}} "{{slug}}"'
+    update: 'cms: update {{collection}} "{{slug}}"'
+    delete: 'cms: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'cms: upload "{{path}}"'
+    deleteMedia: 'cms: delete "{{path}}"'
+
+# When the page is served from localhost, Decap routes all reads/writes
+# through `npx decap-server` (port 8081) instead of GitHub. This lets the
+# admin page edit content/site.json and uploads/ directly on disk.
+local_backend: true
+
+# Where uploaded images are stored (in-repo) and served from at runtime
+media_folder: "uploads"
+public_folder: "/uploads"
+
+# Show a "Save & Publish" workflow with a preview step
+publish_mode: simple
+
+site_url: /
+display_url: /
+logo_url: /assets/admin-logo.svg   # optional; ok if missing
+
+collections:
+
+  # -------------------------------------------------------------------
+  # Single "site content" file — everything visible on the landing page
+  # -------------------------------------------------------------------
+  - name: "site"
+    label: "Site Content"
+    description: "Edit the landing page: hero, services, lookbook, hours, contact."
+    files:
+      - file: "content/site.json"
+        name: "main"
+        label: "Main Page"
+        format: "json"
+        fields:
+
+          # ---- Hero ----
+          - { label: "Hero Eyebrow", name: "heroEyebrow", widget: "string", default: "EST. WIEN · DONAUSTADT", hint: "Small label above the headline." }
+          - { label: "Hero Headline (2 lines)", name: "heroHeadline", widget: "text", default: "YOUR HAIR.\nOUR MASTERPIECE.", hint: "Press Enter between the two lines. The second line is shown in gold." }
+          - { label: "Hero Tagline", name: "heroTagline", widget: "string", default: "Stay fresh, stay Caballero." }
+          - { label: "Mission Statement", name: "heroMission", widget: "text", default: "We can't change the world but we can change your hair." }
+          - { label: "Hero Background Image", name: "heroImage", widget: "image", required: false, hint: "Optional. A high-resolution photo (≥ 2000px wide) works best." }
+          - { label: "Primary Button Label", name: "ctaLabel", widget: "string", default: "Buche deinen Termin" }
+          - { label: "Primary Button Link", name: "ctaLink", widget: "string", default: "#book", hint: "Use #book to scroll to the booking section, or paste a phone link like tel:+436701953731" }
+
+          # ---- Services ----
+          - label: "Services"
+            name: "services"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "string", required: false }
+              - { label: "Price", name: "price", widget: "string", hint: "e.g. € 20,00 or ab € 5,00" }
+              - { label: "Featured (gold accent)", name: "featured", widget: "boolean", default: false, required: false }
+              - { label: "Booking Link", name: "bookLink", widget: "string", required: false, default: "#book" }
+
+          # ---- Customer journey (3 steps) ----
+          - label: "Customer Journey"
+            name: "journey"
+            widget: "list"
+            max: 6
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # ---- Lookbook ----
+          - label: "Lookbook"
+            name: "lookbook"
+            widget: "list"
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+
+          # ---- Opening hours ----
+          - label: "Opening Hours"
+            name: "hours"
+            widget: "list"
+            summary: "{{fields.days}} — {{fields.time}}"
+            fields:
+              - { label: "Days", name: "days", widget: "string" }
+              - { label: "Time", name: "time", widget: "string" }
+
+          # ---- Contact ----
+          - { label: "Address", name: "address", widget: "text", default: "Hausfeldstraße 199/1D\n1220 Wien\nÖsterreich" }
+          - { label: "Phone", name: "phone", widget: "string", default: "+43 670 1953731" }
+          - { label: "Email", name: "email", widget: "string", default: "info@caballerovie.com" }
+          - { label: "Instagram URL", name: "instagram", widget: "string", default: "https://instagram.com/caballero_barbershop_vienna" }
+          - { label: "TikTok URL", name: "tiktok", widget: "string", default: "https://tiktok.com/@caballero_barbershop" }
