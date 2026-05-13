@@ -152,6 +152,28 @@
   if (data.instagram) document.getElementById('ig-link')?.setAttribute('href', data.instagram);
   if (data.tiktok)    document.getElementById('tt-link')?.setAttribute('href', data.tiktok);
 
+  // ----- Google reviews embed (Elfsight) ---------------------------------
+  // Pastes the raw embed HTML from site.json into the container and reveals
+  // the section. The Elfsight platform script self-bootstraps any
+  // .elfsight-app-* containers it finds in the DOM.
+  if (data.googleReviewsEmbed && data.googleReviewsEmbed.trim()) {
+    const container = document.getElementById('reviews-container');
+    const section   = document.querySelector('[data-reviews-section]');
+    if (container && section) {
+      container.innerHTML = data.googleReviewsEmbed;
+      section.classList.remove('hidden');
+      // Defensive: ensure the Elfsight platform script is loaded. Their
+      // snippet usually includes it, but innerHTML does not execute injected
+      // <script> tags, so load it once via DOM if not already present.
+      if (!document.querySelector('script[src*="elfsight.com/platform/platform.js"]')) {
+        const s = document.createElement('script');
+        s.src = 'https://static.elfsight.com/platform/platform.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    }
+  }
+
   // Notify i18n layer so it can re-translate any nodes we just rendered.
   document.dispatchEvent(new CustomEvent('cb-content-rendered'));
 
