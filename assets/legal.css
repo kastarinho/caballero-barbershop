@@ -1,0 +1,131 @@
+/* =====================================================================
+   Caballero Barbershop — legal pages stylesheet
+   Matches the neon/teal theme of index.html.
+===================================================================== */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #070808;
+  color: #f5f1ea;
+  line-height: 1.65;
+}
+*::selection { background:#34f5a3; color:#070808; }
+
+a { color: #34f5a3; text-decoration: none; }
+a:hover { color: #7cffc4; text-decoration: underline; }
+
+/* ---------- Header ---------- */
+.lp-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(7,8,8,.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.lp-header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 18px 24px; display: flex; align-items: center; justify-content: space-between;
+}
+.lp-logo {
+  font-family: 'Anton', Impact, sans-serif; font-size: 1.6rem;
+  letter-spacing: .18em; color: #f5f1ea;
+}
+.lp-logo:hover { color: #34f5a3; text-decoration: none; }
+.lp-back {
+  font-family: 'Bebas Neue', sans-serif; letter-spacing: .18em;
+  font-size: .82rem; color: #8a8f8b; text-transform: uppercase;
+}
+.lp-back:hover { color:#34f5a3; text-decoration: none; }
+
+/* ---------- Hero band ---------- */
+.lp-hero {
+  position: relative;
+  background:
+    radial-gradient(60% 60% at 80% 30%, rgba(52,245,163,.10), transparent 60%),
+    radial-gradient(50% 50% at 10% 80%, rgba(45,212,191,.08), transparent 60%),
+    #0f1311;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  padding: 80px 24px 60px;
+}
+.lp-hero-inner { max-width: 1200px; margin: 0 auto; }
+.lp-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: .28em; font-size: .78rem;
+  color: #34f5a3; text-transform: uppercase;
+}
+.lp-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  letter-spacing: .18em; line-height: 1; margin: 16px 0 0;
+  color: #f5f1ea;
+}
+.lp-title .neon {
+  color:#c9ffe2;
+  text-shadow:
+    0 0 4px #34f5a3,
+    0 0 14px rgba(52,245,163,.9),
+    0 0 28px rgba(52,245,163,.55);
+}
+.lp-hairline {
+  height: 1px; width: 140px; margin-top: 24px;
+  background: linear-gradient(to right, transparent, rgba(52,245,163,.6), transparent);
+}
+
+/* ---------- Article body ---------- */
+.lp-article {
+  max-width: 880px; margin: 0 auto;
+  padding: 56px 24px 80px;
+  color: #d6d6d2;
+}
+.lp-article h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 600;
+  color: #f5f1ea; margin: 48px 0 12px;
+  border-left: 2px solid #34f5a3;
+  padding-left: 14px;
+}
+.lp-article h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 600;
+  color: #c9ffe2; margin: 32px 0 8px;
+}
+.lp-article p { margin: 0 0 16px; }
+.lp-article ul, .lp-article ol { padding-left: 22px; margin: 0 0 18px; }
+.lp-article li { margin-bottom: 6px; }
+.lp-article strong { color: #f5f1ea; }
+.lp-article hr { border: 0; border-top: 1px solid rgba(255,255,255,.08); margin: 36px 0; }
+
+.lp-toc {
+  background: #0f1311;
+  border: 1px solid rgba(52,245,163,.15);
+  padding: 20px 24px; margin: 0 0 32px;
+}
+.lp-toc-title {
+  font-family: 'Bebas Neue', sans-serif; letter-spacing: .18em;
+  color: #34f5a3; font-size: .82rem; text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.lp-toc ol { margin: 0; padding-left: 20px; }
+.lp-toc li { color: #c9ffe2; }
+
+/* ---------- Footer ---------- */
+.lp-footer {
+  background: #0f1311;
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 36px 24px;
+  text-align: center;
+}
+.lp-footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 8px;
+  color: #8a8f8b; font-size: .85rem;
+}
+.lp-footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.lp-footer-links a { color: #8a8f8b; }
+.lp-footer-links a:hover { color: #34f5a3; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .lp-hero { padding: 60px 24px 40px; }
+  .lp-article { padding: 40px 24px 60px; }
+}

@@ -10,14 +10,17 @@
   <meta property="og:title" content="Caballero Barbershop — Wien 1220" />
   <meta property="og:description" content="Your hair. Our masterpiece. Stay fresh, stay Caballero." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="/Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22.jpeg" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='58%25' font-family='Anton,Impact,sans-serif' font-size='40' fill='%2334f5a3' text-anchor='middle' dominant-baseline='middle'%3EC%2FB%3C/text%3E%3C/svg%3E" />
 
   <!-- Tailwind via CDN (production: replace with built CSS) -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Bebas Neue (display) + Cormorant Garamond (serif accent) + Inter (body) -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind theme extension -->
   <script>
@@ -25,21 +28,31 @@
       theme: {
         extend: {
           colors: {
-            ink:    '#0a0a0a',  // matte black background
-            coal:   '#141414',  // surface
-            slate:  '#1c1c1c',  // raised surface
-            gold:   '#c9a961',  // primary accent
-            golden: '#e2c275',  // hover/highlight
-            bone:   '#f5f1ea',  // off-white text
-            mute:   '#8a8a8a',  // muted text
+            ink:    '#070808',   // deeper matte black
+            coal:   '#0f1311',   // surface (faint green-cast)
+            slate:  '#171c19',   // raised surface
+            neon:   '#34f5a3',   // primary neon green (matches shop sign)
+            neonHi: '#7cffc4',   // hover/highlight
+            neonLo: '#0eb478',   // pressed/edge
+            teal:   '#2dd4bf',   // signature chair teal
+            tealHi: '#5eead4',
+            bone:   '#f5f1ea',
+            mute:   '#8a8f8b',
           },
           fontFamily: {
             display: ['"Bebas Neue"', 'sans-serif'],
+            mono:    ['"Anton"', 'Impact', 'sans-serif'],
             serif:   ['"Cormorant Garamond"', 'serif'],
             sans:    ['Inter', 'system-ui', 'sans-serif'],
           },
           letterSpacing: {
             mega: '0.18em',
+            xmega: '0.28em',
+          },
+          boxShadow: {
+            neon: '0 0 24px rgba(52,245,163,0.55), 0 0 60px rgba(52,245,163,0.25)',
+            neonSoft: '0 0 18px rgba(52,245,163,0.35)',
+            tealGlow: '0 0 24px rgba(45,212,191,0.45), 0 0 70px rgba(45,212,191,0.18)',
           },
         }
       }
@@ -47,100 +60,433 @@
   </script>
 
   <style>
-    /* ---- base ---- */
+    /* ----------------------------------------------------------------
+       BASE
+    ---------------------------------------------------------------- */
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background:#0a0a0a; color:#f5f1ea; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:#070808;
+      color:#f5f1ea;
+      overflow-x:hidden;
+    }
+    *::selection { background:#34f5a3; color:#070808; }
 
-    /* ---- gold hairline divider ---- */
-    .hairline { height:1px; background:linear-gradient(to right, transparent, rgba(201,169,97,.55), transparent); }
+    /* Subtle grain on the whole page */
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:1;
+      background-image: radial-gradient(rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 3px 3px; mix-blend-mode: overlay; opacity:.55;
+    }
 
-    /* ---- hero overlay & background ---- */
+    /* Cursor-following spotlight */
+    .spotlight {
+      position: fixed; inset: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(52,245,163,0.10), transparent 60%);
+      transition: background .12s linear;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #1c2620; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2a3a32; }
+
+    /* ----------------------------------------------------------------
+       NEON / GLOW UTILITIES
+    ---------------------------------------------------------------- */
+    .neon-text {
+      color:#c9ffe2;
+      text-shadow:
+        0 0 4px #34f5a3,
+        0 0 12px rgba(52,245,163,.85),
+        0 0 26px rgba(52,245,163,.55),
+        0 0 56px rgba(52,245,163,.35);
+    }
+    .neon-text-soft {
+      color:#dffff0;
+      text-shadow:
+        0 0 6px rgba(52,245,163,.6),
+        0 0 18px rgba(52,245,163,.35);
+    }
+    .neon-ring {
+      box-shadow:
+        inset 0 0 0 1px rgba(52,245,163,.45),
+        0 0 20px rgba(52,245,163,.18);
+    }
+
+    /* Neon flicker on the CABALLERO mark */
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity:1;
+        text-shadow:
+          0 0 4px #34f5a3,
+          0 0 14px rgba(52,245,163,.9),
+          0 0 28px rgba(52,245,163,.55),
+          0 0 56px rgba(52,245,163,.35);
+      }
+      20%, 24%, 55% { opacity:.55; text-shadow:none; }
+    }
+    .flicker { animation: flicker 6s infinite; }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(52,245,163,.35), 0 0 0 rgba(52,245,163,0); }
+      50%      { box-shadow: 0 0 30px rgba(52,245,163,.7),  0 0 60px rgba(52,245,163,.25); }
+    }
+    .glow-pulse { animation: glowPulse 3.6s ease-in-out infinite; }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-6px); }
+    }
+    .floaty { animation: floaty 5s ease-in-out infinite; }
+
+    /* Hairline gold→neon */
+    .hairline {
+      height:1px;
+      background:linear-gradient(to right, transparent, rgba(52,245,163,.55), transparent);
+    }
+
+    /* ----------------------------------------------------------------
+       HERO
+    ---------------------------------------------------------------- */
     .hero-bg {
       background:
-        linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.85) 60%, #0a0a0a 100%),
-        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+        linear-gradient(180deg, rgba(7,8,8,.45) 0%, rgba(7,8,8,.78) 55%, #070808 100%),
+        url('Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22.jpeg') center/cover no-repeat;
+      will-change: background-position;
+    }
+    .hero-veil {
+      background:
+        radial-gradient(60% 50% at 22% 30%, rgba(52,245,163,.18), transparent 60%),
+        radial-gradient(50% 40% at 80% 70%, rgba(45,212,191,.18), transparent 60%);
+      pointer-events:none;
     }
 
-    /* ---- subtle reveal on scroll ---- */
-    .reveal { opacity:0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
-    .reveal.is-visible { opacity:1; transform: translateY(0); }
-
-    /* ---- service card ---- */
-    .service-card { transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
-    .service-card:hover { border-color: rgba(201,169,97,.45); background:#171717; transform: translateY(-2px); }
-
-    /* ---- gold button ---- */
-    .btn-gold {
-      background:#c9a961; color:#0a0a0a; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
-      transition: background .2s ease, transform .15s ease, box-shadow .2s ease;
+    /* Scanline overlay (very subtle, retro-neon vibe) */
+    .scanlines::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+      mix-blend-mode: overlay; opacity:.5;
     }
-    .btn-gold:hover { background:#e2c275; box-shadow: 0 8px 24px -10px rgba(201,169,97,.6); transform: translateY(-1px); }
+
+    /* ----------------------------------------------------------------
+       BUTTONS
+    ---------------------------------------------------------------- */
+    .btn-neon {
+      position:relative;
+      background:#34f5a3; color:#070808;
+      letter-spacing:.18em; text-transform:uppercase; font-weight:700;
+      transition: transform .15s ease, box-shadow .25s ease, background .25s ease;
+      box-shadow: 0 0 0 rgba(52,245,163,0), 0 10px 22px -8px rgba(52,245,163,.55);
+      overflow:hidden;
+    }
+    .btn-neon::before {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.45) 50%, transparent 100%);
+      transform: translateX(-120%); transition: transform .55s ease;
+    }
+    .btn-neon:hover { background:#7cffc4; transform: translateY(-2px); box-shadow: 0 0 28px rgba(52,245,163,.6), 0 12px 30px -10px rgba(52,245,163,.55); }
+    .btn-neon:hover::before { transform: translateX(120%); }
 
     .btn-ghost {
-      border:1px solid rgba(245,241,234,.25); color:#f5f1ea; letter-spacing:.18em; text-transform:uppercase; font-weight:500;
-      transition: border-color .2s ease, color .2s ease;
+      border:1px solid rgba(245,241,234,.22); color:#f5f1ea;
+      letter-spacing:.18em; text-transform:uppercase; font-weight:500;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
     }
-    .btn-ghost:hover { border-color:#c9a961; color:#c9a961; }
+    .btn-ghost:hover { border-color:#34f5a3; color:#34f5a3; background:rgba(52,245,163,.05); }
 
-    /* ---- nav link underline ---- */
+    /* ----------------------------------------------------------------
+       NAV
+    ---------------------------------------------------------------- */
     .nav-link { position:relative; }
     .nav-link::after {
-      content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px;
-      background:#c9a961; transition: width .25s ease;
+      content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px;
+      background:#34f5a3; transition: width .25s ease;
+      box-shadow: 0 0 8px rgba(52,245,163,.7);
     }
     .nav-link:hover::after { width:100%; }
-
-    /* ---- lookbook image hover ---- */
-    .lb-tile { overflow:hidden; }
-    .lb-tile img { transition: transform .6s ease; }
-    .lb-tile:hover img { transform: scale(1.06); }
-
-    /* ---- mobile menu ---- */
     body.menu-open { overflow:hidden; }
+
+    /* ----------------------------------------------------------------
+       SERVICE CARDS — tilt + neon edge on hover
+    ---------------------------------------------------------------- */
+    .service-card {
+      position:relative;
+      transition: transform .25s ease, background-color .25s ease, border-color .25s ease;
+      transform-style: preserve-3d;
+    }
+    .service-card::before {
+      content:''; position:absolute; inset:-1px; border-radius:inherit;
+      background: linear-gradient(135deg, rgba(52,245,163,0) 0%, rgba(52,245,163,.7) 50%, rgba(45,212,191,0) 100%);
+      opacity:0; transition: opacity .3s ease; pointer-events:none;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; padding:1px;
+    }
+    .service-card:hover {
+      transform: translateY(-4px) rotateX(2deg);
+      background:#141a17;
+      border-color: transparent;
+    }
+    .service-card:hover::before { opacity:1; }
+
+    /* ----------------------------------------------------------------
+       LOOKBOOK TILES
+    ---------------------------------------------------------------- */
+    .lb-tile {
+      position:relative; overflow:hidden; cursor:pointer;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .lb-tile img { transition: transform .8s cubic-bezier(.2,.6,.2,1), filter .4s ease; }
+    .lb-tile:hover img { transform: scale(1.08); filter: brightness(.85); }
+    .lb-tile::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background: linear-gradient(180deg, transparent 50%, rgba(7,8,8,.85) 100%);
+      opacity:.55; transition:opacity .3s ease;
+    }
+    .lb-tile:hover::after { opacity:.85; }
+    .lb-tile .lb-tag {
+      position:absolute; left:14px; bottom:14px; z-index:2;
+      font-family:'Bebas Neue', sans-serif; letter-spacing:.18em; font-size:.8rem;
+      color:#dffff0; transform: translateY(8px); opacity:0; transition: transform .35s ease, opacity .35s ease;
+    }
+    .lb-tile:hover .lb-tag { opacity:1; transform: translateY(0); }
+    .lb-tile .lb-plus {
+      position:absolute; right:12px; top:12px; z-index:2;
+      width:34px; height:34px; border-radius:9999px;
+      background: rgba(7,8,8,.65); border:1px solid rgba(52,245,163,.4);
+      display:flex; align-items:center; justify-content:center;
+      color:#34f5a3; transform:scale(.7); opacity:0; transition:all .3s ease;
+    }
+    .lb-tile:hover .lb-plus { opacity:1; transform:scale(1); }
+
+    /* ----------------------------------------------------------------
+       MARQUEE
+    ---------------------------------------------------------------- */
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee {
+      display:flex; gap:1.5rem; width:max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee:hover { animation-play-state: paused; }
+
+    @keyframes marqueeText {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-text {
+      display:flex; width:max-content; align-items:center; gap: 2.5rem;
+      animation: marqueeText 28s linear infinite;
+    }
+
+    /* ----------------------------------------------------------------
+       REVEAL
+    ---------------------------------------------------------------- */
+    .reveal { opacity:0; transform: translateY(22px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.is-visible { opacity:1; transform: translateY(0); }
+    .reveal-stagger > * { opacity:0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: .05s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: .15s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: .25s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: .35s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: .45s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: .55s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(7) { transition-delay: .65s; opacity:1; transform: none; }
+    .reveal-stagger.is-visible > *:nth-child(8) { transition-delay: .75s; opacity:1; transform: none; }
+
+    /* ----------------------------------------------------------------
+       FLOATING SCISSORS
+    ---------------------------------------------------------------- */
+    .float-deco {
+      position:absolute; pointer-events:none; opacity:.18;
+      color:#34f5a3; filter: drop-shadow(0 0 12px rgba(52,245,163,.4));
+    }
+
+    /* ----------------------------------------------------------------
+       LIGHTBOX
+    ---------------------------------------------------------------- */
+    #lightbox {
+      position:fixed; inset:0; z-index:90;
+      background: rgba(7,8,8,.92); backdrop-filter: blur(8px);
+      display:none; align-items:center; justify-content:center;
+      animation: lbFade .3s ease;
+    }
+    @keyframes lbFade { from { opacity:0; } to { opacity:1; } }
+    #lightbox.open { display:flex; }
+    #lightbox img {
+      max-width:min(92vw, 1100px); max-height:88vh; object-fit:contain;
+      box-shadow: 0 0 40px rgba(52,245,163,.25), 0 0 100px rgba(52,245,163,.1);
+      border:1px solid rgba(52,245,163,.25);
+    }
+    .lb-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:48px; height:48px; border-radius:9999px;
+      background: rgba(7,8,8,.7); color:#34f5a3;
+      border:1px solid rgba(52,245,163,.4);
+      display:flex; align-items:center; justify-content:center;
+      transition: all .2s ease; cursor:pointer;
+    }
+    .lb-btn:hover { background:#34f5a3; color:#070808; }
+    .lb-prev { left:24px; } .lb-next { right:24px; }
+    .lb-close { top:24px; right:24px; transform:none; }
+
+    /* ----------------------------------------------------------------
+       STAT COUNTERS
+    ---------------------------------------------------------------- */
+    .stat-num {
+      font-family:'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height:1; letter-spacing:.04em;
+      background: linear-gradient(180deg, #7cffc4 0%, #34f5a3 60%, #0eb478 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 0 30px rgba(52,245,163,.25);
+    }
+
+    /* ----------------------------------------------------------------
+       BOOK CARD
+    ---------------------------------------------------------------- */
+    .book-card {
+      background:
+        radial-gradient(120% 80% at 0% 0%, rgba(52,245,163,.10), transparent 50%),
+        radial-gradient(120% 80% at 100% 100%, rgba(45,212,191,.10), transparent 55%),
+        #0f1311;
+      border:1px solid rgba(52,245,163,.15);
+    }
+
+    /* ----------------------------------------------------------------
+       MISC
+    ---------------------------------------------------------------- */
+    .tag-chip {
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.35rem .75rem; border-radius:9999px;
+      border:1px solid rgba(52,245,163,.25); color:#c9ffe2;
+      font-family:'Bebas Neue', sans-serif; letter-spacing:.18em; font-size:.72rem;
+      background: rgba(52,245,163,.05);
+    }
+    .tag-chip .dot {
+      width:6px; height:6px; border-radius:9999px; background:#34f5a3;
+      box-shadow:0 0 8px #34f5a3;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    /* Tilt support */
+    .tilt { transition: transform .25s ease; transform-style: preserve-3d; will-change: transform; }
+
+    /* Image tiles default */
+    .img-frame {
+      position:relative; overflow:hidden;
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
+    }
+    .img-frame::after {
+      content:''; position:absolute; inset:0;
+      border:1px solid rgba(52,245,163,.18); pointer-events:none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee, .marquee-text, .flicker, .glow-pulse, .floaty { animation: none !important; }
+      .reveal, .reveal-stagger > * { opacity:1 !important; transform:none !important; }
+    }
+
+    /* ----------------------------------------------------------------
+       LANGUAGE SWITCH
+    ---------------------------------------------------------------- */
+    .lang-switch {
+      display:inline-flex; align-items:center; gap:2px;
+      font-family:'Bebas Neue', sans-serif; letter-spacing:.18em; font-size:.78rem;
+      border:1px solid rgba(245,241,234,.15); border-radius:9999px;
+      padding:3px; background: rgba(7,8,8,.4); backdrop-filter: blur(4px);
+    }
+    .lang-switch button {
+      padding: 4px 10px; border-radius:9999px; color:#8a8f8b;
+      transition: color .2s ease, background .2s ease;
+    }
+    .lang-switch button:hover { color:#f5f1ea; }
+    .lang-switch button.is-active {
+      background:#34f5a3; color:#070808;
+      box-shadow: 0 0 12px rgba(52,245,163,.45);
+    }
   </style>
 </head>
 
 <body class="bg-ink text-bone antialiased">
 
+  <!-- cursor spotlight -->
+  <div class="spotlight" aria-hidden="true"></div>
+
   <!-- =========================================================
-       HEADER / NAVIGATION
+       MARQUEE BAR
        ========================================================= -->
-  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300">
+  <div class="relative z-40 bg-ink border-b border-white/5 overflow-hidden">
+    <div class="marquee-text py-2 text-[11px] tracking-xmega uppercase text-neon/90 font-display">
+      <!-- duplicated for seamless loop -->
+      <span class="flex items-center gap-10">
+        <span>STAY FRESH · STAY CABALLERO</span><span class="text-mute">◆</span>
+        <span>WIEN · DONAUSTADT · 1220</span><span class="text-mute">◆</span>
+        <span data-i18n="marquee.appts">OPEN APPOINTMENTS · MON–SAT</span><span class="text-mute">◆</span>
+        <span>CRAFT · CUT · CARE</span><span class="text-mute">◆</span>
+        <span>+43 670 1953731</span><span class="text-mute">◆</span>
+      </span>
+      <span class="flex items-center gap-10 pl-10">
+        <span>STAY FRESH · STAY CABALLERO</span><span class="text-mute">◆</span>
+        <span>WIEN · DONAUSTADT · 1220</span><span class="text-mute">◆</span>
+        <span data-i18n="marquee.appts">OPEN APPOINTMENTS · MON–SAT</span><span class="text-mute">◆</span>
+        <span>CRAFT · CUT · CARE</span><span class="text-mute">◆</span>
+        <span>+43 670 1953731</span><span class="text-mute">◆</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HEADER / NAV
+       ========================================================= -->
+  <header id="site-header" class="fixed top-7 inset-x-0 z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-      <!-- Logo -->
       <a href="#home" class="flex items-center gap-3 group">
-        <span class="font-display text-2xl tracking-mega text-bone group-hover:text-gold transition-colors">CABALLERO</span>
-        <span class="hidden sm:inline-block w-px h-5 bg-gold/60"></span>
-        <span class="hidden sm:inline-block font-serif italic text-sm text-mute">Barbershop · Wien</span>
+        <span class="font-mono text-3xl tracking-mega text-bone group-hover:text-neon transition-colors flicker">C/B</span>
+        <span class="hidden sm:inline-block w-px h-5 bg-neon/60"></span>
+        <span class="hidden sm:inline-block font-serif italic text-sm text-mute">Caballero · Wien</span>
       </a>
 
-      <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-8 text-sm tracking-mega uppercase">
-        <a href="#home"     class="nav-link">Home</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#lookbook" class="nav-link">Lookbook</a>
-        <a href="#about"    class="nav-link">About</a>
-        <a href="#contact"  class="nav-link">Contact</a>
-        <a href="#book"     class="btn-gold px-5 py-2.5 text-xs">Book Now</a>
+        <a href="#home"     class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="#services" class="nav-link" data-i18n="nav.services">Services</a>
+        <a href="#lookbook" class="nav-link" data-i18n="nav.lookbook">Lookbook</a>
+        <a href="#shop"     class="nav-link" data-i18n="nav.shop">Shop</a>
+        <a href="#about"    class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="is-active">EN</button>
+          <button type="button" data-lang="de">DE</button>
+        </span>
+        <a href="#book"     class="btn-neon px-5 py-2.5 text-xs" data-i18n="nav.book">Book Now</a>
       </nav>
 
-      <!-- Mobile burger -->
-      <button id="burger" class="md:hidden p-2 -mr-2" aria-label="Open menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
-        </svg>
-      </button>
+      <div class="md:hidden flex items-center gap-3">
+        <span class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="is-active">EN</button>
+          <button type="button" data-lang="de">DE</button>
+        </span>
+        <button id="burger" class="p-2 -mr-2" aria-label="Open menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile menu drawer -->
-    <div id="mobile-menu" class="md:hidden hidden bg-ink border-t border-white/10">
+    <div id="mobile-menu" class="md:hidden hidden bg-ink/95 backdrop-blur border-t border-white/10">
       <nav class="px-6 py-6 flex flex-col gap-5 text-sm tracking-mega uppercase">
-        <a href="#home"     class="mobile-link">Home</a>
-        <a href="#services" class="mobile-link">Services</a>
-        <a href="#lookbook" class="mobile-link">Lookbook</a>
-        <a href="#about"    class="mobile-link">About</a>
-        <a href="#contact"  class="mobile-link">Contact</a>
-        <a href="#book"     class="btn-gold px-5 py-3 text-center">Book Now</a>
+        <a href="#home"     class="mobile-link" data-i18n="nav.home">Home</a>
+        <a href="#services" class="mobile-link" data-i18n="nav.services">Services</a>
+        <a href="#lookbook" class="mobile-link" data-i18n="nav.lookbook">Lookbook</a>
+        <a href="#shop"     class="mobile-link" data-i18n="nav.shop">Shop</a>
+        <a href="#about"    class="mobile-link" data-i18n="nav.about">About</a>
+        <a href="#contact"  class="mobile-link" data-i18n="nav.contact">Contact</a>
+        <a href="#book"     class="btn-neon px-5 py-3 text-center" data-i18n="nav.book">Book Now</a>
       </nav>
     </div>
   </header>
@@ -148,12 +494,28 @@
   <!-- =========================================================
        HERO
        ========================================================= -->
-  <section id="home" class="hero-bg relative min-h-screen flex items-center">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-24 w-full">
-      <p class="text-gold tracking-mega text-xs sm:text-sm font-medium reveal" data-content="heroEyebrow">EST. WIEN · DONAUSTADT</p>
+  <section id="home" class="hero-bg scanlines relative min-h-screen flex items-center pt-28">
+    <div class="hero-veil absolute inset-0"></div>
 
-      <h1 class="mt-6 font-display text-bone leading-[0.9] text-6xl sm:text-7xl md:text-8xl lg:text-[8.5rem] tracking-mega reveal" data-content="heroHeadline">
-        YOUR HAIR.<br/><span class="text-gold">OUR MASTERPIECE.</span>
+    <!-- floating decoration: scissors -->
+    <svg class="float-deco floaty hidden md:block" style="top:18%; left:7%; width:90px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+      <path d="M9 6l11 12M9 18L20 6"/>
+    </svg>
+    <!-- razor -->
+    <svg class="float-deco hidden md:block" style="bottom:14%; right:6%; width:120px; transform:rotate(-18deg); animation-delay:1s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M3 17l10-10 4 4-10 10H3z"/>
+      <path d="M14 4l6 6"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-24 w-full relative z-10">
+      <div class="reveal flex flex-wrap items-center gap-4">
+        <span class="tag-chip"><span class="dot"></span><span data-content="heroEyebrow">EST. WIEN · DONAUSTADT</span></span>
+        <span class="text-mute text-xs tracking-mega">— SINCE 2023</span>
+      </div>
+
+      <h1 class="mt-6 font-display leading-[0.85] text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] tracking-mega reveal" data-content="heroHeadline">
+        YOUR HAIR.<br/><span class="neon-text flicker">OUR MASTERPIECE.</span>
       </h1>
 
       <p class="mt-8 font-serif italic text-xl sm:text-2xl text-bone/80 reveal" data-content="heroTagline">
@@ -165,132 +527,168 @@
       </p>
 
       <div class="mt-12 flex flex-col sm:flex-row gap-4 reveal">
-        <a id="cta-primary" href="#book" class="btn-gold px-8 py-4 inline-flex items-center justify-center text-sm">
-          <span data-content="ctaLabel">Buche deinen Termin</span>
+        <a id="cta-primary" href="#book" class="btn-neon px-8 py-4 inline-flex items-center justify-center text-sm">
+          <span data-content="ctaLabel" data-i18n="hero.cta">Book your appointment</span>
           <svg class="ml-3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#services" class="btn-ghost px-8 py-4 inline-flex items-center justify-center text-sm">View Services</a>
+        <a href="#services" class="btn-ghost px-8 py-4 inline-flex items-center justify-center text-sm" data-i18n="hero.cta2">View Services</a>
+      </div>
+
+      <!-- micro stats row -->
+      <div class="mt-16 grid grid-cols-3 gap-4 max-w-xl reveal-stagger">
+        <div>
+          <div class="font-display text-3xl text-neon" data-count="3500">0</div>
+          <div class="text-mute text-[11px] tracking-mega uppercase mt-1" data-i18n="hero.stat1">Cuts / Year</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl text-neon" data-count="98">0</div>
+          <div class="text-mute text-[11px] tracking-mega uppercase mt-1" data-i18n="hero.stat2">% Returning</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl text-neon" data-count="7">0</div>
+          <div class="text-mute text-[11px] tracking-mega uppercase mt-1" data-i18n="hero.stat3">Stars ⭐</div>
+        </div>
       </div>
     </div>
 
-    <!-- Scroll cue -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-mute text-xs tracking-mega flex flex-col items-center gap-2">
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-mute text-xs tracking-mega flex flex-col items-center gap-2 z-10">
       <span>SCROLL</span>
-      <span class="w-px h-10 bg-mute/50"></span>
+      <span class="w-px h-10 bg-neon/40"></span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AMBIENCE MARQUEE
+       ========================================================= -->
+  <section class="bg-ink py-10 border-y border-white/5 overflow-hidden">
+    <div class="marquee">
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22%20(1).jpeg" alt="Caballero shop interior"/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(1).jpeg" alt="Teal chairs row"/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(2).jpeg" alt="Pool table area"/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(3).jpeg" alt="Billiards & barber"/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22%20(4).jpeg" alt="Single teal chair"/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22%20(5).jpeg" alt="No risk no story"/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.19.jpeg" alt="C/B sign"/></a>
+      <!-- duplicates for seamless loop -->
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22%20(1).jpeg" alt=""/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(1).jpeg" alt=""/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(2).jpeg" alt=""/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(3).jpeg" alt=""/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22%20(4).jpeg" alt=""/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22%20(5).jpeg" alt=""/></a>
+      <a class="block w-[280px] aspect-[3/4] img-frame" href="#"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.19.jpeg" alt=""/></a>
     </div>
   </section>
 
   <!-- =========================================================
        SERVICES
        ========================================================= -->
-  <section id="services" class="py-24 lg:py-32 bg-ink">
+  <section id="services" class="relative py-24 lg:py-32 bg-ink">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="text-center mb-16 reveal">
-        <p class="text-gold tracking-mega text-xs">PREISLISTE</p>
+        <p class="text-neon tracking-mega text-xs" data-i18n="services.eyebrow">PRICE LIST</p>
         <h2 class="mt-4 font-display text-5xl md:text-6xl tracking-mega">SERVICES</h2>
         <div class="hairline w-32 mx-auto mt-6"></div>
-        <p class="mt-6 max-w-xl mx-auto text-mute">
-          Klassische Schnitte, präzise Bartpflege und feines Styling — ausgeführt mit Ruhe, Routine und Anspruch.
+        <p class="mt-6 max-w-xl mx-auto text-mute" data-i18n="services.intro">
+          Classic cuts, precise beard work and clean styling — done slowly, done right, every time.
         </p>
       </div>
 
-      <!-- Services grid (rendered dynamically; defaults below) -->
-      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Default service card template (kept as fallback) -->
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal-stagger">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Haarschnitt</h3>
             <p class="text-mute text-sm mt-1">Classic cut only.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;20,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">€&nbsp;20,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Schneiden, Waschen, Föhnen &amp; Stylen</h3>
             <p class="text-mute text-sm mt-1">Cut, wash, blow-dry &amp; style.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;23,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">€&nbsp;23,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Komplettservice</h3>
             <p class="text-mute text-sm mt-1">Hair &amp; beard, full service.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;40,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">€&nbsp;40,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-gold/40 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-neon/50 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 glow-pulse">
           <div>
-            <p class="text-gold text-[10px] tracking-mega mb-1">SIGNATURE</p>
+            <p class="text-neon text-[10px] tracking-mega mb-1">SIGNATURE</p>
             <h3 class="font-serif text-2xl text-bone">Caballero Paket</h3>
             <p class="text-mute text-sm mt-1">Hair, beard, eyebrows, wash &amp; styling.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;50,00</span>
-            <a href="#book" class="btn-gold px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega neon-text-soft">€&nbsp;50,00</span>
+            <a href="#book" class="btn-neon px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Moderasur</h3>
             <p class="text-mute text-sm mt-1">Beard trim.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;15,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">€&nbsp;15,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Komplettrasur</h3>
             <p class="text-mute text-sm mt-1">Full shave.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;9,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">€&nbsp;9,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Maschinenhaarschnitt</h3>
             <p class="text-mute text-sm mt-1">Clipper cut.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">€&nbsp;15,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">€&nbsp;15,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
 
-        <article class="service-card bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="service-card tilt bg-coal border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             <h3 class="font-serif text-2xl text-bone">Herren Waxing / Augenbrauen</h3>
             <p class="text-mute text-sm mt-1">Waxing &amp; brow shaping.</p>
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">ab&nbsp;€&nbsp;5,00</span>
-            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
+            <span class="font-display text-3xl text-neon tracking-mega">ab&nbsp;€&nbsp;5,00</span>
+            <a href="#book" class="btn-ghost px-5 py-2.5 text-xs whitespace-nowrap" data-i18n="services.book">Book</a>
           </div>
         </article>
       </div>
 
-      <p class="text-center text-mute text-xs mt-10 tracking-wide">
-        Preise verstehen sich inklusive USt. Termine nach Vereinbarung.
+      <p class="text-center text-mute text-xs mt-10 tracking-wide" data-i18n="services.note">
+        Prices include VAT. By appointment.
       </p>
     </div>
   </section>
@@ -298,29 +696,31 @@
   <!-- =========================================================
        CUSTOMER JOURNEY
        ========================================================= -->
-  <section class="py-24 lg:py-32 bg-coal">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+  <section class="py-24 lg:py-32 bg-coal relative">
+    <div class="absolute inset-0 opacity-30 pointer-events-none"
+         style="background: radial-gradient(60% 60% at 80% 20%, rgba(52,245,163,.08), transparent 60%);"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
       <div class="text-center mb-16 reveal">
-        <p class="text-gold tracking-mega text-xs">THE EXPERIENCE</p>
+        <p class="text-neon tracking-mega text-xs" data-i18n="journey.eyebrow">THE EXPERIENCE</p>
         <h2 class="mt-4 font-display text-5xl md:text-6xl tracking-mega">YOUR JOURNEY</h2>
         <div class="hairline w-32 mx-auto mt-6"></div>
       </div>
 
-      <div id="journey-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="reveal text-center md:text-left">
-          <div class="font-display text-7xl text-gold/30 tracking-mega leading-none">01</div>
-          <h3 class="font-serif text-3xl mt-3">Refreshment</h3>
-          <p class="text-mute mt-3 leading-relaxed">A coffee or water on arrival. Take a breath — you are in good hands.</p>
+      <div id="journey-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-stagger">
+        <div class="text-center md:text-left p-6 border border-white/5 hover:border-neon/40 transition-colors">
+          <div class="font-display text-7xl text-neon/30 tracking-mega leading-none">01</div>
+          <h3 class="font-serif text-3xl mt-3" data-i18n="journey.t1">Refreshment</h3>
+          <p class="text-mute mt-3 leading-relaxed" data-i18n="journey.d1">A coffee or water on arrival. Take a breath — you are in good hands.</p>
         </div>
-        <div class="reveal text-center md:text-left">
-          <div class="font-display text-7xl text-gold/30 tracking-mega leading-none">02</div>
-          <h3 class="font-serif text-3xl mt-3">Guaranteed Service</h3>
-          <p class="text-mute mt-3 leading-relaxed">Professional cuts, attention to detail, and a conversation when you want one.</p>
+        <div class="text-center md:text-left p-6 border border-white/5 hover:border-neon/40 transition-colors">
+          <div class="font-display text-7xl text-neon/30 tracking-mega leading-none">02</div>
+          <h3 class="font-serif text-3xl mt-3" data-i18n="journey.t2">Guaranteed Service</h3>
+          <p class="text-mute mt-3 leading-relaxed" data-i18n="journey.d2">Professional cuts, attention to detail, and a conversation when you want one.</p>
         </div>
-        <div class="reveal text-center md:text-left">
-          <div class="font-display text-7xl text-gold/30 tracking-mega leading-none">03</div>
-          <h3 class="font-serif text-3xl mt-3">The Finish</h3>
-          <p class="text-mute mt-3 leading-relaxed">A signature styling product finish to take the look out of the chair and into the street.</p>
+        <div class="text-center md:text-left p-6 border border-white/5 hover:border-neon/40 transition-colors">
+          <div class="font-display text-7xl text-neon/30 tracking-mega leading-none">03</div>
+          <h3 class="font-serif text-3xl mt-3" data-i18n="journey.t3">The Finish</h3>
+          <p class="text-mute mt-3 leading-relaxed" data-i18n="journey.d3">A signature styling product finish to take the look out of the chair and into the street.</p>
         </div>
       </div>
     </div>
@@ -331,21 +731,76 @@
        ========================================================= -->
   <section id="lookbook" class="py-24 lg:py-32 bg-ink">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
-      <div class="text-center mb-16 reveal">
-        <p class="text-gold tracking-mega text-xs">PORTFOLIO</p>
+      <div class="text-center mb-12 reveal">
+        <p class="text-neon tracking-mega text-xs" data-i18n="lookbook.eyebrow">PORTFOLIO</p>
         <h2 class="mt-4 font-display text-5xl md:text-6xl tracking-mega">LOOKBOOK</h2>
         <div class="hairline w-32 mx-auto mt-6"></div>
-        <p class="mt-6 max-w-xl mx-auto text-mute">A glimpse of the work and the room.</p>
+        <p class="mt-6 max-w-xl mx-auto text-mute" data-i18n="lookbook.intro">Tap any image to view. A glimpse of the work and the room.</p>
       </div>
 
-      <!-- Default lookbook grid (replaced by CMS content if present) -->
-      <div id="lookbook-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-        <a class="lb-tile aspect-[3/4] block bg-coal" href="#"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80" alt="Barbershop work" /></a>
-        <a class="lb-tile aspect-[3/4] block bg-coal md:row-span-2 md:aspect-[3/8]" href="#"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=900&q=80" alt="Barbershop work" /></a>
-        <a class="lb-tile aspect-[3/4] block bg-coal" href="#"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80" alt="Barbershop work" /></a>
-        <a class="lb-tile aspect-[3/4] block bg-coal" href="#"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80" alt="Barbershop work" /></a>
-        <a class="lb-tile aspect-[3/4] block bg-coal" href="#"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80" alt="Barbershop work" /></a>
-        <a class="lb-tile aspect-[3/4] block bg-coal" href="#"><img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=80" alt="Barbershop work" /></a>
+      <!-- Category chips -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10 reveal" id="lb-filters">
+        <button class="tag-chip lb-filter is-active" data-filter="all" data-i18n="lookbook.fAll">All</button>
+        <button class="tag-chip lb-filter" data-filter="cuts" data-i18n="lookbook.fCuts">Cuts</button>
+        <button class="tag-chip lb-filter" data-filter="beard" data-i18n="lookbook.fBeard">Beard</button>
+        <button class="tag-chip lb-filter" data-filter="shop" data-i18n="lookbook.fShop">Shop</button>
+      </div>
+
+      <div id="lookbook-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 reveal-stagger">
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="cuts" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.46.27.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.46.27.jpeg" alt="Taper fade"/><span class="lb-tag">TAPER FADE</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal md:row-span-2 md:aspect-[3/8]" data-cat="cuts" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.47.10.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.47.10.jpeg" alt="Textured crop"/><span class="lb-tag">TEXTURED CROP</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="cuts" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.47.34.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.47.34.jpeg" alt="Modern mullet"/><span class="lb-tag">MODERN MULLET</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="cuts" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.48.05.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.48.05.jpeg" alt="Side profile"/><span class="lb-tag">SIDE PROFILE</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="beard" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.46.42.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.46.42.jpeg" alt="Hot towel shave"/><span class="lb-tag">HOT TOWEL</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="beard" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.48.48.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.48.48.jpeg" alt="Straight razor"/><span class="lb-tag">STRAIGHT RAZOR</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="shop" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.17.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.17.jpeg" alt="Shop floor"/><span class="lb-tag">THE FLOOR</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="shop" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18.jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18.jpeg" alt="Teal chair"/><span class="lb-tag">THE CHAIR</span><span class="lb-plus">+</span></div>
+        <div class="lb-tile aspect-[3/4] bg-coal" data-cat="shop" data-src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.19%20(1).jpeg"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.19%20(1).jpeg" alt="C/B mark"/><span class="lb-tag">C/B MARK</span><span class="lb-plus">+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SHOP STRIP (interior immersion)
+       ========================================================= -->
+  <section id="shop" class="relative py-24 lg:py-32 bg-coal overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 reveal">
+          <p class="text-neon tracking-mega text-xs" data-i18n="shop.eyebrow">THE SHOP</p>
+          <h2 class="mt-4 font-display text-5xl md:text-6xl tracking-mega leading-[0.95]">
+            GREEN <span class="neon-text">GLOWS.</span><br/>
+            CUTS HOLD.<br/>
+            <span class="text-bone/70">YOU'RE HOME.</span>
+          </h2>
+          <div class="hairline w-32 mt-6"></div>
+          <p class="mt-6 text-mute leading-relaxed" data-i18n="shop.body1">
+            Wien 1220. Turquoise chairs, a wall of green, a pool table and a neon sign that never sleeps — a room you actually want to spend an hour in.
+          </p>
+          <p class="mt-3 text-bone/70 leading-relaxed font-serif italic" data-i18n="shop.body2">
+            Walk in. Sit down. Walk out fresh.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="tag-chip"><span class="dot"></span><span data-i18n="shop.tag1">Plant Wall</span></span>
+            <span class="tag-chip"><span class="dot"></span><span data-i18n="shop.tag2">Pool Table</span></span>
+            <span class="tag-chip"><span class="dot"></span><span data-i18n="shop.tag3">Turquoise Chairs</span></span>
+            <span class="tag-chip"><span class="dot"></span><span data-i18n="shop.tag4">Neon Sign</span></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-12 gap-3">
+          <div class="col-span-7 reveal">
+            <div class="img-frame aspect-[4/5]"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.17.jpeg" alt="Caballero floor"/></div>
+          </div>
+          <div class="col-span-5 flex flex-col gap-3 reveal" style="transition-delay:.1s">
+            <div class="img-frame aspect-square"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22.jpeg" alt="Caballero neon sign"/></div>
+            <div class="img-frame aspect-square"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(2).jpeg" alt="Pool table"/></div>
+          </div>
+          <div class="col-span-12 reveal" style="transition-delay:.2s">
+            <div class="img-frame aspect-[16/8]"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18%20(3).jpeg" alt="Pool with mirrors"/></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -353,80 +808,101 @@
   <!-- =========================================================
        ABOUT
        ========================================================= -->
-  <section id="about" class="py-24 lg:py-32 bg-coal">
+  <section id="about" class="py-24 lg:py-32 bg-ink">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
       <div class="reveal">
-        <p class="text-gold tracking-mega text-xs">ABOUT</p>
+        <p class="text-neon tracking-mega text-xs" data-i18n="about.eyebrow">ABOUT</p>
         <h2 class="mt-4 font-display text-5xl md:text-6xl tracking-mega leading-[0.95]">
-          A QUIET ROOM.<br/><span class="text-gold">A SHARP LINE.</span>
+          A QUIET ROOM.<br/><span class="neon-text">A SHARP LINE.</span>
         </h2>
         <div class="hairline w-32 mt-6"></div>
-        <p class="mt-8 text-mute leading-relaxed">
-          Caballero Barbershop is a craft-led shop in Wien Donaustadt. We work slowly, ask the right questions, and finish every cut with a styling product that holds the shape we built.
+        <p class="mt-8 text-mute leading-relaxed" data-i18n="about.p1">
+          Caballero Barbershop is a craft-led shop in Wien Donaustadt. We work slowly, ask the right questions and finish every cut with a styling that holds the shape we built.
         </p>
-        <p class="mt-4 text-mute leading-relaxed">
-          No rush, no shortcuts. Just a clean line, a clean fade, and a routine you can come back to.
+        <p class="mt-4 text-mute leading-relaxed" data-i18n="about.p2">
+          No rush, no shortcuts. A clean line, a clean fade — and a routine you'll want to come back to.
         </p>
-        <a href="#book" class="btn-gold inline-flex px-8 py-4 mt-10 text-sm">Termin buchen</a>
+        <a href="#book" class="btn-neon inline-flex px-8 py-4 mt-10 text-sm" data-i18n="about.cta">Book appointment</a>
       </div>
 
       <div class="grid grid-cols-2 gap-3 reveal">
-        <img class="aspect-[3/4] w-full object-cover" src="https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=900&q=80" alt="" />
-        <img class="aspect-[3/4] w-full object-cover mt-8" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80" alt="" />
+        <div class="img-frame aspect-[3/4]"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.18.jpeg" alt=""/></div>
+        <div class="img-frame aspect-[3/4] mt-8"><img loading="lazy" class="w-full h-full object-cover" src="Pics/WhatsApp%20Image%202026-05-12%20at%2007.48.48.jpeg" alt=""/></div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       CONTACT (Hours + Address + Booking)
+       STATS
+       ========================================================= -->
+  <section class="py-24 bg-coal border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal-stagger">
+      <div>
+        <div class="stat-num" data-count="3500">0</div>
+        <div class="text-mute text-xs tracking-mega uppercase mt-2" data-i18n="stats.s1">Cuts per year</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="2023">0</div>
+        <div class="text-mute text-xs tracking-mega uppercase mt-2" data-i18n="stats.s2">Open since</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="60">0</div>
+        <div class="text-mute text-xs tracking-mega uppercase mt-2" data-i18n="stats.s3">Minutes · Caballero Package</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="100">0</div>
+        <div class="text-mute text-xs tracking-mega uppercase mt-2" data-i18n="stats.s4">% Handwork</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT
        ========================================================= -->
   <section id="contact" class="py-24 lg:py-32 bg-ink">
     <div class="max-w-7xl mx-auto px-6 lg:px-10">
       <div class="text-center mb-16 reveal">
-        <p class="text-gold tracking-mega text-xs">VISIT</p>
+        <p class="text-neon tracking-mega text-xs" data-i18n="contact.eyebrow">VISIT</p>
         <h2 class="mt-4 font-display text-5xl md:text-6xl tracking-mega">FIND US</h2>
         <div class="hairline w-32 mx-auto mt-6"></div>
       </div>
 
       <div class="grid lg:grid-cols-3 gap-10 lg:gap-12">
-        <!-- Hours -->
         <div class="reveal">
-          <h3 class="font-serif text-2xl text-gold">Öffnungszeiten</h3>
+          <h3 class="font-serif text-2xl text-neon" data-i18n="contact.hoursTitle">Opening Hours</h3>
           <div class="hairline w-16 mt-3"></div>
           <ul id="hours-list" class="mt-6 space-y-3 text-bone/90">
-            <li class="flex justify-between border-b border-white/5 pb-3"><span>Mo – Fr</span><span class="text-mute">09:00 – 19:00</span></li>
-            <li class="flex justify-between border-b border-white/5 pb-3"><span>Samstag</span><span class="text-mute">09:00 – 18:00</span></li>
-            <li class="flex justify-between"><span>Sonntag</span><span class="text-mute">geschlossen</span></li>
+            <li class="flex justify-between border-b border-white/5 pb-3"><span data-i18n="contact.h1d">Mon – Fri</span><span class="text-mute">09:00 – 19:00</span></li>
+            <li class="flex justify-between border-b border-white/5 pb-3"><span data-i18n="contact.h2d">Saturday</span><span class="text-mute">09:00 – 18:00</span></li>
+            <li class="flex justify-between"><span data-i18n="contact.h3d">Sunday</span><span class="text-mute" data-i18n="contact.h3t">closed</span></li>
           </ul>
         </div>
 
-        <!-- Address -->
         <div class="reveal">
-          <h3 class="font-serif text-2xl text-gold">Adresse</h3>
+          <h3 class="font-serif text-2xl text-neon" data-i18n="contact.addrTitle">Address</h3>
           <div class="hairline w-16 mt-3"></div>
           <address class="not-italic mt-6 text-bone/90 leading-relaxed" id="address-block">
             Hausfeldstraße 199/1D<br/>
             1220 Wien<br/>
-            Österreich
+            <span data-i18n="contact.country">Austria</span>
           </address>
-          <a id="maps-link" href="https://maps.google.com/?q=Hausfeldstra%C3%9Fe+199%2F1D%2C+1220+Wien" target="_blank" rel="noopener" class="inline-block mt-6 text-gold text-sm tracking-mega uppercase border-b border-gold/40 pb-1 hover:border-gold">
-            Route ansehen
+          <a id="maps-link" href="https://maps.google.com/?q=Hausfeldstra%C3%9Fe+199%2F1D%2C+1220+Wien" target="_blank" rel="noopener" class="inline-block mt-6 text-neon text-sm tracking-mega uppercase border-b border-neon/40 pb-1 hover:border-neon" data-i18n="contact.routeBtn">
+            View route
           </a>
         </div>
 
-        <!-- Book -->
-        <div id="book" class="reveal">
-          <h3 class="font-serif text-2xl text-gold">Termin</h3>
+        <div id="book" class="reveal book-card p-7 lg:p-8 rounded-sm">
+          <h3 class="font-serif text-2xl text-neon" data-i18n="contact.bookTitle">Booking</h3>
           <div class="hairline w-16 mt-3"></div>
-          <p class="mt-6 text-mute leading-relaxed">Termine telefonisch oder per E-Mail.</p>
+          <p class="mt-6 text-mute leading-relaxed" data-i18n="contact.bookCopy">Book by phone or email.</p>
           <div class="mt-6 space-y-3">
-            <a id="phone-link" href="tel:+436701953731" class="flex items-center gap-3 text-bone hover:text-gold transition-colors">
+            <a id="phone-link" href="tel:+436701953731" class="flex items-center gap-3 text-bone hover:text-neon transition-colors">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
               </svg>
               <span data-content="phone">+43 670 1953731</span>
             </a>
-            <a id="email-link" href="mailto:info@caballerovie.com" class="flex items-center gap-3 text-bone hover:text-gold transition-colors">
+            <a id="email-link" href="mailto:info@caballerovie.com" class="flex items-center gap-3 text-bone hover:text-neon transition-colors">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
@@ -434,56 +910,54 @@
               <span data-content="email">info@caballerovie.com</span>
             </a>
           </div>
-          <a href="tel:+436701953731" class="btn-gold inline-flex px-7 py-3.5 mt-8 text-sm">Jetzt anrufen</a>
+          <a href="tel:+436701953731" class="btn-neon inline-flex px-7 py-3.5 mt-8 text-sm" data-i18n="contact.callBtn">Call now</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       FOOTER (Map + Socials + Legal)
+       FOOTER
        ========================================================= -->
-  <footer class="bg-coal border-t border-white/5">
-    <!-- Google Maps embed -->
+  <footer class="bg-coal border-t border-white/5 relative">
     <div class="w-full">
       <iframe
         title="Caballero Barbershop — Standort"
         class="w-full h-[360px] grayscale contrast-110 brightness-90"
+        style="filter: grayscale(1) contrast(1.1) brightness(.85) hue-rotate(70deg);"
         src="https://www.google.com/maps?q=Hausfeldstra%C3%9Fe%20199%2F1D%2C%201220%20Wien&output=embed"
         loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-3 gap-10 items-start">
-      <!-- Brand -->
       <div>
-        <span class="font-display text-2xl tracking-mega">CABALLERO</span>
-        <p class="font-serif italic text-mute mt-2">Stay fresh, stay Caballero.</p>
+        <span class="font-mono text-3xl tracking-mega flicker">C/B</span>
+        <p class="font-serif italic text-mute mt-3">Stay fresh, stay Caballero.</p>
       </div>
 
-      <!-- Socials -->
       <div class="md:text-center">
-        <p class="text-gold text-xs tracking-mega">FOLLOW</p>
+        <p class="text-neon text-xs tracking-mega">FOLLOW</p>
         <div class="flex md:justify-center gap-5 mt-4">
-          <a id="ig-link" href="https://instagram.com/caballero_barbershop_vienna" target="_blank" rel="noopener" aria-label="Instagram" class="text-bone hover:text-gold transition-colors">
+          <a id="ig-link" href="https://instagram.com/caballero_barbershop_vienna" target="_blank" rel="noopener" aria-label="Instagram" class="text-bone hover:text-neon transition-colors">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <rect x="3" y="3" width="18" height="18" rx="5"/>
               <circle cx="12" cy="12" r="4"/>
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
             </svg>
           </a>
-          <a id="tt-link" href="https://tiktok.com/@caballero_barbershop" target="_blank" rel="noopener" aria-label="TikTok" class="text-bone hover:text-gold transition-colors">
+          <a id="tt-link" href="https://tiktok.com/@caballero_barbershop" target="_blank" rel="noopener" aria-label="TikTok" class="text-bone hover:text-neon transition-colors">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.3a5.5 5.5 0 01-3.3-1.1V15a5.4 5.4 0 11-5.4-5.4c.3 0 .6 0 .9.1v2.7a2.7 2.7 0 102 2.6V2h2.6a3 3 0 003 3v2.3z"/></svg>
           </a>
         </div>
       </div>
 
-      <!-- Legal -->
       <div class="md:text-right text-sm">
-        <p class="text-gold text-xs tracking-mega">LEGAL</p>
+        <p class="text-neon text-xs tracking-mega" data-i18n="footer.legal">LEGAL</p>
         <ul class="mt-4 space-y-2 text-mute">
-          <li><a href="/impressum.html" class="hover:text-gold">Impressum</a></li>
-          <li><a href="/datenschutz.html" class="hover:text-gold">Datenschutz</a></li>
-          <li><a href="/admin/" class="hover:text-gold">Admin</a></li>
+          <li><a href="/impressum.html" class="hover:text-neon" data-i18n="footer.imprint">Imprint</a></li>
+          <li><a href="/datenschutz.html" class="hover:text-neon" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="/agb.html" class="hover:text-neon" data-i18n="footer.terms">Terms (AGB)</a></li>
+          <li><a href="/admin/" class="hover:text-neon">Admin</a></li>
         </ul>
       </div>
     </div>
@@ -496,20 +970,163 @@
     </div>
   </footer>
 
+  <!-- =========================================================
+       LIGHTBOX
+       ========================================================= -->
+  <div id="lightbox" role="dialog" aria-hidden="true">
+    <button class="lb-btn lb-close" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" aria-label="Previous">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="lb-btn lb-next" aria-label="Next">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <img alt="" />
+  </div>
+
+  <!-- Back-to-top -->
+  <a href="#home" id="to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-ink/80 border border-neon/30 text-neon flex items-center justify-center opacity-0 pointer-events-none transition-all hover:bg-neon hover:text-ink" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+  </a>
+
+  <script>
+    // =================================================================
+    // I18N — bilingual EN / DE. Slogans stay English in both languages.
+    // =================================================================
+    const I18N = {
+      en: {
+        'nav.home':'Home','nav.services':'Services','nav.lookbook':'Lookbook',
+        'nav.shop':'Shop','nav.about':'About','nav.contact':'Contact','nav.book':'Book Now',
+        'marquee.appts':'OPEN APPOINTMENTS · MON–SAT',
+        'hero.cta':'Book your appointment','hero.cta2':'View Services',
+        'hero.stat1':'Cuts / Year','hero.stat2':'% Returning','hero.stat3':'Stars ⭐',
+        'services.eyebrow':'PRICE LIST',
+        'services.intro':'Classic cuts, precise beard work and clean styling — done slowly, done right, every time.',
+        'services.book':'Book',
+        'services.note':'Prices include VAT. By appointment.',
+        'journey.eyebrow':'THE EXPERIENCE',
+        'journey.t1':'Refreshment','journey.d1':'A coffee or water on arrival. Take a breath — you are in good hands.',
+        'journey.t2':'Guaranteed Service','journey.d2':'Professional cuts, attention to detail, and a conversation when you want one.',
+        'journey.t3':'The Finish','journey.d3':'A signature styling product finish to take the look out of the chair and into the street.',
+        'lookbook.eyebrow':'PORTFOLIO',
+        'lookbook.intro':'Tap any image to view. A glimpse of the work and the room.',
+        'lookbook.fAll':'All','lookbook.fCuts':'Cuts','lookbook.fBeard':'Beard','lookbook.fShop':'Shop',
+        'shop.eyebrow':'THE SHOP',
+        'shop.body1':"Wien 1220. Turquoise chairs, a wall of green, a pool table and a neon sign that never sleeps — a room you actually want to spend an hour in.",
+        'shop.body2':'Walk in. Sit down. Walk out fresh.',
+        'shop.tag1':'Plant Wall','shop.tag2':'Pool Table','shop.tag3':'Turquoise Chairs','shop.tag4':'Neon Sign',
+        'about.eyebrow':'ABOUT',
+        'about.p1':'Caballero Barbershop is a craft-led shop in Wien Donaustadt. We work slowly, ask the right questions and finish every cut with a styling that holds the shape we built.',
+        'about.p2':"No rush, no shortcuts. A clean line, a clean fade — and a routine you'll want to come back to.",
+        'about.cta':'Book appointment',
+        'stats.s1':'Cuts per year','stats.s2':'Open since','stats.s3':'Minutes · Caballero Package','stats.s4':'% Handwork',
+        'contact.eyebrow':'VISIT','contact.hoursTitle':'Opening Hours','contact.addrTitle':'Address','contact.bookTitle':'Booking',
+        'contact.h1d':'Mon – Fri','contact.h2d':'Saturday','contact.h3d':'Sunday','contact.h3t':'closed',
+        'contact.country':'Austria','contact.routeBtn':'View route',
+        'contact.bookCopy':'Book by phone or email.','contact.callBtn':'Call now',
+        'footer.legal':'LEGAL','footer.imprint':'Imprint','footer.privacy':'Privacy','footer.terms':'Terms (AGB)',
+      },
+      de: {
+        'nav.home':'Home','nav.services':'Leistungen','nav.lookbook':'Lookbook',
+        'nav.shop':'Shop','nav.about':'Über uns','nav.contact':'Kontakt','nav.book':'Termin',
+        'marquee.appts':'OFFENE TERMINE · MO–SA',
+        'hero.cta':'Buche deinen Termin','hero.cta2':'Leistungen ansehen',
+        'hero.stat1':'Cuts / Jahr','hero.stat2':'% Wiederkehrend','hero.stat3':'Sterne ⭐',
+        'services.eyebrow':'PREISLISTE',
+        'services.intro':'Klassische Schnitte, präzise Bartpflege und feines Styling — ausgeführt mit Ruhe, Routine und Anspruch.',
+        'services.book':'Jetzt buchen',
+        'services.note':'Preise inkl. USt. Termine nach Vereinbarung.',
+        'journey.eyebrow':'DAS ERLEBNIS',
+        'journey.t1':'Empfang','journey.d1':'Ein Kaffee oder Wasser zur Begrüßung. Atme durch — du bist in guten Händen.',
+        'journey.t2':'Garantierter Service','journey.d2':'Professionelle Schnitte, Liebe zum Detail und ein Gespräch, wenn du eines willst.',
+        'journey.t3':'Der Finish','journey.d3':'Ein Styling, das hält — vom Sessel direkt auf die Straße.',
+        'lookbook.eyebrow':'PORTFOLIO',
+        'lookbook.intro':'Tippe ein Bild für die Großansicht. Ein Blick auf Arbeit und Raum.',
+        'lookbook.fAll':'Alle','lookbook.fCuts':'Schnitte','lookbook.fBeard':'Bart','lookbook.fShop':'Shop',
+        'shop.eyebrow':'DER SHOP',
+        'shop.body1':'Wien 1220. Türkise Sessel, eine grüne Wand, ein Billardtisch und ein Neon, das nie schläft — ein Raum, in dem du gern eine Stunde bleibst.',
+        'shop.body2':'Walk in. Sit down. Walk out fresh.',
+        'shop.tag1':'Pflanzenwand','shop.tag2':'Billard','shop.tag3':'Türkise Sessel','shop.tag4':'Neon',
+        'about.eyebrow':'ÜBER UNS',
+        'about.p1':'Caballero Barbershop ist eine handwerksgeführte Adresse in Wien Donaustadt. Wir arbeiten in Ruhe, stellen die richtigen Fragen und beenden jeden Schnitt mit einem Styling, das hält.',
+        'about.p2':'Kein Stress, keine Abkürzungen. Eine saubere Linie, ein sauberer Fade — und eine Routine, zu der du gern zurückkommst.',
+        'about.cta':'Termin buchen',
+        'stats.s1':'Schnitte / Jahr','stats.s2':'Geöffnet seit','stats.s3':'Minuten · Caballero Paket','stats.s4':'% Handarbeit',
+        'contact.eyebrow':'BESUCH','contact.hoursTitle':'Öffnungszeiten','contact.addrTitle':'Adresse','contact.bookTitle':'Termin',
+        'contact.h1d':'Mo – Fr','contact.h2d':'Samstag','contact.h3d':'Sonntag','contact.h3t':'geschlossen',
+        'contact.country':'Österreich','contact.routeBtn':'Route ansehen',
+        'contact.bookCopy':'Termine telefonisch oder per E-Mail.','contact.callBtn':'Jetzt anrufen',
+        'footer.legal':'RECHTLICHES','footer.imprint':'Impressum','footer.privacy':'Datenschutz','footer.terms':'AGB',
+      }
+    };
+
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = 'en';
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] != null) el.textContent = dict[key];
+      });
+      // toggle active class on all language buttons
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.lang === lang);
+      });
+      try { localStorage.setItem('cb-lang', lang); } catch (_) {}
+    }
+
+    function initLang() {
+      let lang = (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+      try {
+        const saved = localStorage.getItem('cb-lang');
+        if (saved === 'en' || saved === 'de') lang = saved;
+      } catch (_) {}
+      applyLang(lang);
+
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.addEventListener('click', () => applyLang(b.dataset.lang));
+      });
+      // re-apply after async CMS render
+      document.addEventListener('cb-content-rendered', () => applyLang(
+        document.documentElement.lang === 'de' ? 'de' : 'en'
+      ));
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLang);
+    } else { initLang(); }
+  </script>
+
   <script src="/assets/site.js" defer></script>
   <script>
-    // Footer year
+    // ---------- footer year ----------
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Sticky header style on scroll
+    // ---------- sticky header ----------
     const header = document.getElementById('site-header');
+    const toTop  = document.getElementById('to-top');
     const onScroll = () => {
-      if (window.scrollY > 20) header.classList.add('bg-ink/95','backdrop-blur','border-b','border-white/5');
-      else header.classList.remove('bg-ink/95','backdrop-blur','border-b','border-white/5');
+      if (window.scrollY > 20) {
+        header.classList.add('bg-ink/85','backdrop-blur','border-b','border-white/5');
+        header.classList.remove('top-7'); header.classList.add('top-0');
+      } else {
+        header.classList.remove('bg-ink/85','backdrop-blur','border-b','border-white/5');
+        header.classList.add('top-7'); header.classList.remove('top-0');
+      }
+      if (window.scrollY > 600) { toTop.style.opacity = '1'; toTop.style.pointerEvents = 'auto'; }
+      else { toTop.style.opacity = '0'; toTop.style.pointerEvents = 'none'; }
+
+      // ---------- hero parallax ----------
+      const hero = document.querySelector('.hero-bg');
+      if (hero && window.scrollY < window.innerHeight) {
+        hero.style.backgroundPosition = `center ${window.scrollY * 0.35}px`;
+      }
     };
     window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
-    // Mobile menu
+    // ---------- mobile menu ----------
     const burger = document.getElementById('burger');
     const menu   = document.getElementById('mobile-menu');
     burger.addEventListener('click', () => {
@@ -520,11 +1137,106 @@
       menu.classList.add('hidden'); document.body.classList.remove('menu-open');
     }));
 
-    // Reveal-on-scroll
+    // ---------- reveal on scroll ----------
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }});
     }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+    // ---------- cursor spotlight ----------
+    const spot = document.querySelector('.spotlight');
+    window.addEventListener('pointermove', (e) => {
+      spot.style.setProperty('--mx', e.clientX + 'px');
+      spot.style.setProperty('--my', e.clientY + 'px');
+    });
+
+    // ---------- tilt cards ----------
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width  - 0.5;
+        const py = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateX(${-py * 4}deg) rotateY(${px * 6}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+
+    // ---------- count-up stats ----------
+    const counters = document.querySelectorAll('[data-count]');
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const target = +el.dataset.count;
+        const dur = 1400;
+        const t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / dur);
+          const v = Math.floor(target * (1 - Math.pow(1 - k, 3)));
+          el.textContent = (target >= 1000 ? v.toLocaleString('de-DE') : v);
+          if (k < 1) requestAnimationFrame(step);
+          else el.textContent = (target >= 1000 ? target.toLocaleString('de-DE') : target);
+        };
+        requestAnimationFrame(step);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => countObs.observe(c));
+
+    // ---------- lookbook filter ----------
+    const grid = document.getElementById('lookbook-grid');
+    const filters = document.querySelectorAll('.lb-filter');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      filters.forEach(b => { b.classList.remove('is-active'); b.style.background = ''; b.style.color = ''; });
+      btn.classList.add('is-active');
+      btn.style.background = 'rgba(52,245,163,.15)';
+      btn.style.color = '#c9ffe2';
+      const f = btn.dataset.filter;
+      grid.querySelectorAll('.lb-tile').forEach(t => {
+        const ok = f === 'all' || t.dataset.cat === f;
+        t.style.display = ok ? '' : 'none';
+      });
+    }));
+    // init active style
+    document.querySelector('.lb-filter.is-active').style.background = 'rgba(52,245,163,.15)';
+
+    // ---------- lightbox ----------
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    let lbList = [], lbIdx = 0;
+    const refreshList = () => {
+      lbList = [...document.querySelectorAll('#lookbook-grid .lb-tile')]
+        .filter(t => t.style.display !== 'none')
+        .map(t => t.dataset.src);
+    };
+    const openLB = (src) => {
+      refreshList();
+      lbIdx = Math.max(0, lbList.indexOf(src));
+      lbImg.src = lbList[lbIdx] || src;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden','false');
+      document.body.classList.add('menu-open');
+    };
+    const closeLB = () => {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      document.body.classList.remove('menu-open');
+    };
+    const stepLB = (d) => { if (!lbList.length) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbImg.src = lbList[lbIdx]; };
+    document.getElementById('lookbook-grid').addEventListener('click', (e) => {
+      const tile = e.target.closest('.lb-tile'); if (!tile) return;
+      openLB(tile.dataset.src);
+    });
+    lb.querySelector('.lb-close').addEventListener('click', closeLB);
+    lb.querySelector('.lb-prev').addEventListener('click',  () => stepLB(-1));
+    lb.querySelector('.lb-next').addEventListener('click',  () => stepLB(+1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLB(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowLeft')  stepLB(-1);
+      if (e.key === 'ArrowRight') stepLB(+1);
+    });
   </script>
 </body>
 </html>

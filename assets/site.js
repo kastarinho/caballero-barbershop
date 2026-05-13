@@ -26,11 +26,11 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
+  const encPath = (p) => String(p || '').split('/').map(encodeURIComponent).join('/');
 
   // ----- hero / simple text ---------------------------------------------
   setText('heroEyebrow', data.heroEyebrow);
   if (data.heroHeadline) {
-    // allow simple <br> + <span class="text-gold"> markup via newlines
     const el = document.querySelector('[data-content="heroHeadline"]');
     if (el) el.innerHTML = formatHeroHeadline(data.heroHeadline);
   }
@@ -38,18 +38,18 @@
   setText('heroMission', data.heroMission);
   setText('ctaLabel',    data.ctaLabel);
 
-  // CTA button link
   if (data.ctaLink) {
     const cta = document.getElementById('cta-primary');
     if (cta) cta.setAttribute('href', data.ctaLink);
   }
 
-  // Hero background image
+  // Hero background image override
   if (data.heroImage) {
     const hero = document.querySelector('.hero-bg');
     if (hero) {
+      const url = data.heroImage.startsWith('http') ? data.heroImage : encPath(data.heroImage);
       hero.style.background =
-        `linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.85) 60%, #0a0a0a 100%), url('${data.heroImage}') center/cover no-repeat`;
+        `linear-gradient(180deg, rgba(7,8,8,.45) 0%, rgba(7,8,8,.78) 55%, #070808 100%), url('${url}') center/cover no-repeat`;
     }
   }
 
@@ -58,34 +58,39 @@
     const grid = document.getElementById('services-grid');
     grid.innerHTML = data.services.map((s, i) => {
       const isFeatured = !!s.featured;
-      const border = isFeatured ? 'border-gold/40' : 'border-white/10';
-      const btn    = isFeatured ? 'btn-gold'      : 'btn-ghost';
-      const eyebrow = isFeatured
-        ? `<p class="text-gold text-[10px] tracking-mega mb-1">SIGNATURE</p>` : '';
+      const cardCls    = isFeatured
+        ? 'service-card tilt bg-coal border border-neon/50 glow-pulse'
+        : 'service-card tilt bg-coal border border-white/10';
+      const btn        = isFeatured ? 'btn-neon' : 'btn-ghost';
+      const priceCls   = isFeatured ? 'font-display text-3xl text-neon tracking-mega neon-text-soft'
+                                    : 'font-display text-3xl text-neon tracking-mega';
+      const eyebrow    = isFeatured
+        ? `<p class="text-neon text-[10px] tracking-mega mb-1">SIGNATURE</p>` : '';
       const desc = s.description
         ? `<p class="text-mute text-sm mt-1">${esc(s.description)}</p>` : '';
       const link = s.bookLink || '#book';
       return `
-        <article class="service-card bg-coal border ${border} p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <article class="${cardCls} p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div>
             ${eyebrow}
             <h3 class="font-serif text-2xl text-bone">${esc(s.name || '')}</h3>
             ${desc}
           </div>
           <div class="flex items-center gap-5">
-            <span class="font-display text-3xl text-gold tracking-mega">${esc(s.price || '')}</span>
+            <span class="${priceCls}">${esc(s.price || '')}</span>
             <a href="${esc(link)}" class="${btn} px-5 py-2.5 text-xs whitespace-nowrap">Jetzt Buchen</a>
           </div>
         </article>`;
     }).join('');
+    bindTilt(grid);
   }
 
   // ----- journey ---------------------------------------------------------
   if (Array.isArray(data.journey) && data.journey.length) {
     const grid = document.getElementById('journey-grid');
     grid.innerHTML = data.journey.map((step, i) => `
-      <div class="reveal text-center md:text-left is-visible">
-        <div class="font-display text-7xl text-gold/30 tracking-mega leading-none">${String(i+1).padStart(2,'0')}</div>
+      <div class="text-center md:text-left p-6 border border-white/5 hover:border-neon/40 transition-colors">
+        <div class="font-display text-7xl text-neon/30 tracking-mega leading-none">${String(i+1).padStart(2,'0')}</div>
         <h3 class="font-serif text-3xl mt-3">${esc(step.title || '')}</h3>
         <p class="text-mute mt-3 leading-relaxed">${esc(step.description || '')}</p>
       </div>`).join('');
@@ -94,10 +99,25 @@
   // ----- lookbook --------------------------------------------------------
   if (Array.isArray(data.lookbook) && data.lookbook.length) {
     const grid = document.getElementById('lookbook-grid');
-    grid.innerHTML = data.lookbook.map(item => `
-      <a class="lb-tile aspect-[3/4] block bg-coal" href="${esc(item.image)}" target="_blank" rel="noopener">
-        <img class="w-full h-full object-cover" src="${esc(item.image)}" alt="${esc(item.caption || 'Caballero Barbershop')}" loading="lazy" />
-      </a>`).join('');
+    if (grid) {
+      grid.innerHTML = data.lookbook.map((item, idx) => {
+        const cat = (item.category || 'all').toLowerCase();
+        const src = item.image && item.image.startsWith('http')
+          ? item.image
+          : encPath(item.image || '');
+        const tag = item.caption ? `<span class="lb-tag">${esc(item.caption)}</span>` : '';
+        // first item in each row spans 2 visually on md if it's the second card (matches original layout)
+        const spanCls = idx === 1 ? 'md:row-span-2 md:aspect-[3/8]' : '';
+        return `
+          <div class="lb-tile aspect-[3/4] bg-coal ${spanCls}" data-cat="${esc(cat)}" data-src="${esc(src)}">
+            <img loading="lazy" class="w-full h-full object-cover" src="${esc(src)}" alt="${esc(item.caption || 'Caballero Barbershop')}" />
+            ${tag}
+            <span class="lb-plus">+</span>
+          </div>`;
+      }).join('');
+      // click handler in index.html is attached to the grid element itself
+      // and uses event delegation, so it keeps working after this re-render.
+    }
   }
 
   // ----- hours -----------------------------------------------------------
@@ -132,12 +152,27 @@
   if (data.instagram) document.getElementById('ig-link')?.setAttribute('href', data.instagram);
   if (data.tiktok)    document.getElementById('tt-link')?.setAttribute('href', data.tiktok);
 
+  // Notify i18n layer so it can re-translate any nodes we just rendered.
+  document.dispatchEvent(new CustomEvent('cb-content-rendered'));
+
   // -----------------------------------------------------------------------
   function formatHeroHeadline(str) {
-    // CMS authors enter two lines; second line gets the gold accent.
     const lines = String(str).split(/\r?\n/).filter(Boolean);
     if (lines.length === 1) return esc(lines[0]);
     const [first, ...rest] = lines;
-    return `${esc(first)}<br/><span class="text-gold">${esc(rest.join(' '))}</span>`;
+    return `${esc(first)}<br/><span class="neon-text flicker">${esc(rest.join(' '))}</span>`;
+  }
+
+  // Rebind tilt on newly rendered cards
+  function bindTilt(scope) {
+    scope.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width  - 0.5;
+        const py = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateX(${-py * 4}deg) rotateY(${px * 6}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
   }
 })();
