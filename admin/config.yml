@@ -108,3 +108,11 @@ collections:
           - { label: "Email", name: "email", widget: "string", default: "info@caballerovie.com" }
           - { label: "Instagram URL", name: "instagram", widget: "string", default: "https://instagram.com/caballero_barbershop_vienna" }
           - { label: "TikTok URL", name: "tiktok", widget: "string", default: "https://tiktok.com/@caballero_barbershop" }
+
+          # ---- Integrations: embeds pasted from third-party dashboards ----
+          - label: "Google Reviews Embed (Elfsight)"
+            name: "googleReviewsEmbed"
+            widget: "text"
+            required: false
+            default: ""
+            hint: "Paste the full HTML snippet from Elfsight → Install widget → Copy code. Leave blank to hide the reviews section."
