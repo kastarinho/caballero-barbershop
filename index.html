@@ -910,6 +910,12 @@
         <div id="book" class="reveal book-card p-7 lg:p-8 rounded-sm">
           <h3 class="font-serif text-2xl text-neon" data-i18n="contact.bookTitle">Booking</h3>
           <div class="hairline w-16 mt-3"></div>
+
+          <!-- Online booking widget (Fresha). Populated by assets/site.js
+               from content/site.json.bookingEmbed. Hidden when empty. -->
+          <div id="booking-widget" class="mt-6 hidden" data-booking-widget></div>
+
+          <!-- Fallback: phone/email always visible (matches the original card). -->
           <p class="mt-6 text-mute leading-relaxed" data-i18n="contact.bookCopy">Book by phone or email.</p>
           <div class="mt-6 space-y-3">
             <a id="phone-link" href="tel:+436701953731" class="flex items-center gap-3 text-bone hover:text-neon transition-colors">
