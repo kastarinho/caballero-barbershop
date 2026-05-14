@@ -1,47 +1,149 @@
 {
-  "heroEyebrow": "EST. WIEN · DONAUSTADT",
-  "heroHeadline": "YOUR HAIR.\nOUR MASTERPIECE.",
-  "heroTagline": "Stay fresh, stay Caballero.",
-  "heroMission": "We can't change the world but we can change your hair.",
-  "heroImage": "",
-  "ctaLabel": "Buche deinen Termin",
-  "ctaLink": "#book",
-
-  "services": [
-    { "name": "Haarschnitt",                              "description": "Classic cut only.",                          "price": "€ 20,00", "featured": false, "bookLink": "#book" },
-    { "name": "Schneiden, Waschen, Föhnen & Stylen",      "description": "Cut, wash, blow-dry & style.",               "price": "€ 23,00", "featured": false, "bookLink": "#book" },
-    { "name": "Komplettservice",                          "description": "Hair & beard, full service.",                "price": "€ 40,00", "featured": false, "bookLink": "#book" },
-    { "name": "Caballero Paket",                          "description": "Hair, beard, eyebrows, wash & styling.",     "price": "€ 50,00", "featured": true,  "bookLink": "#book" },
-    { "name": "Moderasur",                                "description": "Beard trim.",                                "price": "€ 15,00", "featured": false, "bookLink": "#book" },
-    { "name": "Komplettrasur",                            "description": "Full shave.",                                "price": "€ 9,00",  "featured": false, "bookLink": "#book" },
-    { "name": "Maschinenhaarschnitt",                     "description": "Clipper cut.",                               "price": "€ 15,00", "featured": false, "bookLink": "#book" },
-    { "name": "Herren Waxing / Augenbrauen",              "description": "Waxing & brow shaping.",                     "price": "ab € 5,00", "featured": false, "bookLink": "#book" }
-  ],
-
   "journey": [
-    { "title": "Refreshment",         "description": "A coffee or water on arrival. Take a breath — you are in good hands." },
-    { "title": "Guaranteed Service",  "description": "Professional cuts, attention to detail, and a conversation when you want one." },
-    { "title": "The Finish",          "description": "A signature styling product finish to take the look out of the chair and into the street." }
+    {
+      "title": "Refreshment",
+      "description": "A coffee or water on arrival. Take a breath — you are in good hands."
+    },
+    {
+      "title": "Guaranteed Service",
+      "description": "Professional cuts, attention to detail, and a conversation when you want one."
+    },
+    {
+      "title": "The Finish",
+      "description": "A signature styling product finish to take the look out of the chair and into the street."
+    }
   ],
-
+  "heroImage": "/uploads/whatsapp-image-2026-05-12-at-07.44.18-4-.jpeg",
+  "ctaLabel": "Buche deinen Termin",
   "lookbook": [
-    { "image": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80", "caption": "" },
-    { "image": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=900&q=80", "caption": "" },
-    { "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80", "caption": "" },
-    { "image": "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80", "caption": "" },
-    { "image": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80", "caption": "" },
-    { "image": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=80", "caption": "" }
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.46.27.jpeg",
+      "caption": "TAPER FADE",
+      "category": "cuts"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.47.10.jpeg",
+      "caption": "TEXTURED CROP",
+      "category": "cuts"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.47.34.jpeg",
+      "caption": "MODERN MULLET",
+      "category": "cuts"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.48.05.jpeg",
+      "caption": "SIDE PROFILE",
+      "category": "cuts"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.46.42.jpeg",
+      "caption": "HOT TOWEL",
+      "category": "beard"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.48.48.jpeg",
+      "caption": "STRAIGHT RAZOR",
+      "category": "beard"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.44.17.jpeg",
+      "caption": "THE FLOOR",
+      "category": "shop"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.44.18.jpeg",
+      "caption": "THE CHAIR",
+      "category": "shop"
+    },
+    {
+      "image": "Pics/WhatsApp Image 2026-05-12 at 07.44.19 (1).jpeg",
+      "caption": "C/B MARK",
+      "category": "shop"
+    }
   ],
-
-  "hours": [
-    { "days": "Mo – Fr",   "time": "09:00 – 19:00" },
-    { "days": "Samstag",   "time": "09:00 – 18:00" },
-    { "days": "Sonntag",   "time": "geschlossen" }
-  ],
-
-  "address": "Hausfeldstraße 199/1D\n1220 Wien\nÖsterreich",
+  "ctaLink": "#book",
   "phone": "+43 670 1953731",
-  "email": "info@caballerovie.com",
+  "heroHeadline": "YOUR HAIR.\nOUR MASTERPIECE.",
+  "heroEyebrow": "EST. WIEN · DONAUSTADT",
+  "hours": [
+    {
+      "days": "Mo – Fr",
+      "time": "09:00 – 19:00"
+    },
+    {
+      "days": "Samstag",
+      "time": "09:00 – 18:00"
+    },
+    {
+      "days": "Sonntag",
+      "time": "geschlossen"
+    }
+  ],
+  "heroMission": "We can't change the world but we can change your hair.",
   "instagram": "https://instagram.com/caballero_barbershop_vienna",
-  "tiktok": "https://tiktok.com/@caballero_barbershop"
+  "heroTagline": "Stay fresh, stay Caballero.",
+  "address": "Hausfeldstraße 199/1D\n1220 Wien\nÖsterreich",
+  "tiktok": "https://tiktok.com/@caballero_barbershop",
+  "googleReviewsEmbed": "",
+  "bookingEmbed": "",
+  "email": "info@caballerovie.com",
+  "services": [
+    {
+      "name": "Haarschnitt",
+      "description": "Classic cut only.",
+      "price": "€ 20,00",
+      "featured": false,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Schneiden, Waschen, Föhnen & Stylen",
+      "description": "Cut, wash, blow-dry & style.",
+      "price": "€ 23,00",
+      "featured": false,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Komplettservice",
+      "description": "Hair & beard, full service.",
+      "price": "€ 40,00",
+      "featured": false,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Caballero Paket",
+      "description": "Hair, beard, eyebrows, wash & styling.",
+      "price": "€ 50,00",
+      "featured": true,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Moderasur",
+      "description": "Beard trim.",
+      "price": "€ 15,00",
+      "featured": false,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Komplettrasur",
+      "description": "Full shave.",
+      "price": "€ 9,00",
+      "featured": false,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Maschinenhaarschnitt",
+      "description": "Clipper cut.",
+      "price": "€ 15,00",
+      "featured": false,
+      "bookLink": "#book"
+    },
+    {
+      "name": "Herren Waxing / Augenbrauen",
+      "description": "Waxing & brow shaping.",
+      "price": "ab € 5,00",
+      "featured": false,
+      "bookLink": "#book"
+    }
+  ]
 }

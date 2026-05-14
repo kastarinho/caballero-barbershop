@@ -1,0 +1,605 @@
+==============================================================================
+CABALLERO BARBERSHOP — WEBSITE BUILD SPECIFICATION
+Hand-off document for an AI engineer rebuilding this site from scratch.
+Last updated: 2026-05-12
+==============================================================================
+
+This document describes EVERYTHING needed to rebuild the Caballero Barbershop
+landing page. Read it top to bottom before writing any code. Where this spec
+conflicts with a generic "best practice," follow the spec — the choices are
+deliberate.
+
+
+==============================================================================
+0. CONTEXT — WHO IS THIS FOR
+==============================================================================
+
+Caballero Barbershop is a small men's barbershop in Wien Donaustadt
+(Hausfeldstraße 199/1D, 1220 Wien, Austria). The owner is Mustapha Ennourani.
+Walk-ins and appointments, classic + modern cuts, beard work, hot-towel
+shaves. Appointments are taken in-shop via the Trimly POS — booking on the
+website is currently "call or email," with a planned Trimly embed.
+
+The shop has a distinctive visual identity that drives the entire design:
+
+  - Bright, airy room with white/grey walls
+  - Turquoise / teal vinyl barber chairs (multiple, in a row)
+  - A wall of plants ("Pflanzenwand") with a NEON-GREEN "CABALLERO" sign
+    glowing in front of it
+  - A small pool table inside the shop
+  - A backlit white-on-grey "C/B — STAY FRESH. STAY CABALLERO." sign on
+    another wall
+  - "No Risk, No Story" yacht poster in the work area
+
+These visuals dictate the palette: neon green + turquoise teal on a near-
+black background, with off-white type. No gold. No brown. No generic dark
+luxury.
+
+Languages: bilingual EN/DE. Slogans always remain in English. UI strings
+translate.
+
+
+==============================================================================
+1. TECH STACK & FILE LAYOUT
+==============================================================================
+
+Stack:
+  - Plain static site. No framework, no build step.
+  - HTML5 + Tailwind via CDN (https://cdn.tailwindcss.com)
+  - Vanilla JS (ES2017+), no jQuery, no bundler
+  - Google Fonts loaded via <link>
+  - Decap CMS (formerly Netlify CMS) at /admin/ for editing content
+  - Netlify Identity + Git Gateway for live editing
+  - netlify.toml at root for headers / redirects
+
+Repository layout (everything at project root):
+
+  CaballeroVie/
+  ├── index.html              # Main landing page
+  ├── impressum.html          # Legal imprint (DE, verbatim from old site)
+  ├── datenschutz.html        # Privacy policy (DE, verbatim from old site)
+  ├── agb.html                # Terms (DE, verbatim from old site)
+  ├── netlify.toml            # Netlify config
+  ├── assets/
+  │   ├── site.js             # CMS render layer (fetches /content/site.json)
+  │   └── legal.css           # Stylesheet for legal pages
+  ├── admin/
+  │   ├── index.html          # Decap CMS shell (script tag)
+  │   └── config.yml          # CMS schema
+  ├── content/
+  │   └── site.json           # All editable site content (hero, services,
+  │                           # journey, lookbook, hours, address, etc.)
+  ├── uploads/                # CMS-uploaded media (writes here)
+  └── Pics/                   # Owner-supplied photos (WhatsApp exports)
+                              # — 35 JPEGs + 8 MP4s, dated 2026-05-12
+                              # NOTE: spaces and parentheses in filenames.
+                              # URL-encode them (%20, %28, %29) in HTML/JS.
+
+
+==============================================================================
+2. DESIGN SYSTEM
+==============================================================================
+
+2.1 COLOR PALETTE  (defined in Tailwind config, also used in raw CSS)
+  ink     #070808   matte black background, deepest layer
+  coal    #0f1311   surface (subtle green-cast)
+  slate   #171c19   raised surface
+  neon    #34f5a3   primary accent (matches shop's neon sign exactly)
+  neonHi  #7cffc4   hover / highlight
+  neonLo  #0eb478   pressed / edge
+  teal    #2dd4bf   chair-teal accent
+  tealHi  #5eead4   teal hover
+  bone    #f5f1ea   off-white body text
+  mute    #8a8f8b   muted / secondary text
+
+  Selection: background = neon, text = ink.
+
+2.2 TYPOGRAPHY
+  Display H1/H2/marquee:  Bebas Neue          (loaded from Google Fonts)
+  Mono brand mark (C/B):  Anton, Impact fallback
+  Serif H3 / italics:     Cormorant Garamond
+  Body:                   Inter (300–700)
+  Letter-spacing classes (custom):
+    .tracking-mega  = 0.18em
+    .tracking-xmega = 0.28em (for the marquee bar)
+
+2.3 SHADOWS / GLOW
+  Tailwind extension:
+    shadow-neon      : 0 0 24px rgba(52,245,163,.55), 0 0 60px rgba(52,245,163,.25)
+    shadow-neonSoft  : 0 0 18px rgba(52,245,163,.35)
+    shadow-tealGlow  : 0 0 24px rgba(45,212,191,.45), 0 0 70px rgba(45,212,191,.18)
+
+2.4 NEON TEXT
+  .neon-text   — glowing green text used on key headlines & "OUR MASTERPIECE"
+                 in the hero. Uses 4-layer text-shadow:
+                   0 0 4px #34f5a3,
+                   0 0 12px rgba(52,245,163,.85),
+                   0 0 26px rgba(52,245,163,.55),
+                   0 0 56px rgba(52,245,163,.35)
+  .neon-text-soft — half-strength version, used for the featured service price.
+
+2.5 FLICKER ANIMATION (essential for "neon sign" feel)
+  @keyframes flicker  — irregular drop in opacity at 19/21/23/25/54/56%
+                        with the text-shadow removed during those frames.
+  6s infinite. Applied to: C/B logo in header, hero accent line, footer C/B.
+
+2.6 BUTTONS
+  .btn-neon  — solid neon fill on ink text, uppercase, .18em tracking, 700.
+               Has a ::before sheen that sweeps across on hover.
+               Hover: lifts -2px, glows.
+  .btn-ghost — 1px translucent bone border. Hover: border → neon, text → neon.
+
+2.7 CARDS / BORDERS
+  Subtle 1px white/10 borders by default. On hover the service card shows a
+  neon→teal gradient edge via a ::before mask trick (mask-composite: exclude).
+
+2.8 LIGHTBOX / TILES
+  Lookbook tiles use aspect-ratio 3/4. On hover image scales 1.08 over 0.8s
+  cubic-bezier(.2,.6,.2,1). A gradient overlay deepens and a small caption
+  chip slides up from the bottom. A "+" plus icon top-right scales in.
+
+2.9 SCANLINES + GRAIN
+  body::before — 3px radial-dot grain at 0.025 opacity, mix-blend overlay.
+  .scanlines::after — repeating 1px horizontal lines at 0.025 opacity.
+  Both subtle. They give the neon a CRT-ish feel.
+
+
+==============================================================================
+3. PAGE STRUCTURE — index.html
+==============================================================================
+
+Order, top to bottom:
+
+  1. Marquee bar (thin, neon green text, scrolls infinitely)
+       Items: STAY FRESH · STAY CABALLERO | WIEN · DONAUSTADT · 1220 |
+              OPEN APPOINTMENTS · MON–SAT | CRAFT · CUT · CARE | phone
+
+  2. Fixed header (becomes opaque + blurred after 20px scroll)
+       Left:  C/B brand mark + serif italic "Caballero · Wien"
+       Right: nav links + EN/DE language switch pill + neon Book Now CTA
+       Mobile: burger + lang switch + drawer
+
+  3. HERO  (#home)
+       - Background: linear-gradient(180deg) over the CABALLERO neon-on-plants
+         photo (Pics/WhatsApp Image 2026-05-12 at 07.39.22.jpeg). Parallax on
+         scroll (background-position: center 0.35×scrollY).
+       - Tag chip with pulsing neon dot
+       - Display headline H1, two lines:
+           Line 1: "YOUR HAIR." (bone)
+           Line 2: "OUR MASTERPIECE." (.neon-text .flicker)
+       - Serif italic tagline: "Stay fresh, stay Caballero."
+       - Mute paragraph: "We can't change the world but we can change your hair."
+       - btn-neon "Book your appointment" + btn-ghost "View Services"
+       - Three count-up micro-stats (animate when in view)
+       - Floating SVG decoration: scissors (top-left) + razor (bottom-right),
+         opacity .18, neon-tinted drop-shadow, gentle floaty animation.
+
+  4. AMBIENCE MARQUEE  — horizontal strip of 7 shop photos, scrolling left
+       (animation duration 30s). Each tile is 280px wide × 3:4 aspect ratio,
+       framed with .img-frame. Photos are duplicated inline to make the loop
+       seamless. Pauses on hover.
+
+  5. SERVICES  (#services)
+       - 2-column grid of 8 service cards (mobile: 1 col)
+       - 1 "Caballero Paket" card is .glow-pulse + .btn-neon, all others
+         .btn-ghost
+       - Cards tilt 3D on pointer-move (perspective 800, rotateX/Y from
+         pointer position, max ~4–6°). Reset on pointerleave.
+       - VAT/booking note in mute below
+
+  6. JOURNEY  (.bg-coal)
+       - Centered eyebrow + display H2 "YOUR JOURNEY"
+       - 3 step cards (01 / 02 / 03) with large transparent-neon numerals,
+         serif H3, mute body. Border subtly turns neon on hover.
+
+  7. LOOKBOOK  (#lookbook)
+       - Centered title
+       - Filter chip row (.tag-chip with active state): All / Cuts / Beard / Shop
+       - 3-col grid (mobile: 2). 9 tiles. One tile (index 1) spans 2 rows on md.
+       - Click any tile → opens a lightbox with prev/next buttons + ESC/←/→
+         keyboard support. Lightbox is a backdrop-blurred fullscreen overlay
+         with a neon-bordered image.
+
+  8. SHOP  (#shop)  (.bg-coal)
+       - 12-col grid
+       - LEFT 5 cols: eyebrow "THE SHOP", display H2 with embedded neon span
+         (e.g. "GREEN GLOWS. CUTS HOLD. YOU'RE HOME."), serif italic
+         secondary line "Walk in. Sit down. Walk out fresh.", four tag chips
+         (Plant Wall / Pool Table / Turquoise Chairs / Neon Sign).
+       - RIGHT 7 cols: 12-col sub-grid mixing portrait + square + wide images
+         of the room interior, neon sign, pool table.
+
+  9. ABOUT  (#about)
+       - Split 2-col layout. Left: copy with display H2 "A QUIET ROOM. /
+         A SHARP LINE." (second line neon). Right: 2 photos staggered,
+         the second offset top by mt-8.
+
+ 10. STATS BAND  (.bg-coal)
+       - 4 large count-up numerals with gradient (neonHi→neon→neonLo) clipped
+         to text. Labels in mute Bebas Neue tracking-mega.
+
+ 11. CONTACT  (#contact)
+       - 3-column grid: Hours | Address (with View Route link) | Booking card
+       - "Booking" panel uses .book-card (radial neon glow corners).
+
+ 12. FOOTER
+       - Greenish-tinted Google Maps iframe (filter: grayscale + hue-rotate 70deg)
+       - 3-col: brand C/B (flickers) + tagline | socials | legal links
+       - © year + address footer line
+
+ 13. LIGHTBOX (hidden until opened) + back-to-top fab
+
+
+==============================================================================
+4. PHOTOGRAPHY — HOW TO USE THE Pics/ FOLDER
+==============================================================================
+
+The Pics/ folder has filenames like:
+  "WhatsApp Image 2026-05-12 at 07.39.22.jpeg"
+  "WhatsApp Image 2026-05-12 at 07.39.22 (1).jpeg"
+  …up to (11) for the 07.39.22 batch
+  "WhatsApp Image 2026-05-12 at 07.44.17.jpeg" …through 07.48.48
+  Plus 8 short videos (WhatsApp Video …)
+
+Recommended assignments (verified by reading each image):
+
+  HERO BACKGROUND
+    07.39.22.jpeg            (NEON CABALLERO sign on plant wall)
+
+  AMBIENCE MARQUEE (7 tiles)
+    07.39.22 (1).jpeg        teal chairs lineup with neon sign in distance
+    07.44.18 (1).jpeg        single teal chair perspective
+    07.44.18 (2).jpeg        pool table with chair row
+    07.44.18 (3).jpeg        pool table close
+    07.39.22 (4).jpeg        single teal chair detail
+    07.39.22 (5).jpeg        "NO RISK NO STORY" poster + barber working
+    07.44.19.jpeg            illuminated C/B sign
+
+  LOOKBOOK
+    07.46.27.jpeg  "TAPER FADE"      category: cuts   (back view, plants)
+    07.47.10.jpeg  "TEXTURED CROP"   category: cuts   (back view, dark hair)
+    07.47.34.jpeg  "MODERN MULLET"   category: cuts   (back view, modern mullet)
+    07.48.05.jpeg  "SIDE PROFILE"    category: cuts   (3/4 portrait)
+    07.46.42.jpeg  "HOT TOWEL"       category: beard  (steam + reclined chair)
+    07.48.48.jpeg  "STRAIGHT RAZOR"  category: beard  (barber + razor + steam)
+    07.44.17.jpeg  "THE FLOOR"       category: shop   (full shop interior)
+    07.44.18.jpeg  "THE CHAIR"       category: shop   (single chair w/ window)
+    07.44.19 (1).jpeg "C/B MARK"     category: shop   (illuminated logo close)
+
+  ABOUT (2 images)
+    07.44.18.jpeg            single chair + sunlight
+    07.48.48.jpeg            straight-razor at work
+
+  SHOP (3 images)
+    07.44.17.jpeg            wide floor (4:5)
+    07.39.22.jpeg            neon sign (square)
+    07.44.18 (2).jpeg        pool table (square)
+    07.44.18 (3).jpeg        wide pool view (16:8 banner)
+
+URL-encoding rule: every space → %20, every "(" → %28, every ")" → %29.
+Example src:
+  Pics/WhatsApp%20Image%202026-05-12%20at%2007.44.19%20%281%29.jpeg
+
+Always set loading="lazy" on lookbook + marquee + shop strip images.
+Hero image is eager (no attribute).
+
+
+==============================================================================
+5. CONTENT MODEL — content/site.json
+==============================================================================
+
+A single JSON file holds all editable copy. The page renders DEFAULT VALUES
+from inline HTML; assets/site.js fetches site.json and overrides them.
+
+Schema (mirrored in admin/config.yml):
+
+  heroEyebrow    string
+  heroHeadline   string with \n separator; 2nd line goes neon
+  heroTagline    string
+  heroMission    string
+  heroImage      string (URL or /uploads/... or Pics/...) — optional
+  ctaLabel       string
+  ctaLink        string ("#book" by default)
+
+  services       array of:
+      { name, description, price, featured(bool), bookLink }
+  journey        array of:
+      { title, description }
+  lookbook       array of:
+      { image, caption, category("cuts"|"beard"|"shop") }
+  hours          array of:
+      { days, time }
+  address        string (multi-line, \n preserved)
+  phone          string
+  email          string
+  instagram      url
+  tiktok         url
+
+Default content (for fresh installs):
+
+  Services (in this exact order):
+    1. Haarschnitt                              €20,00
+    2. Schneiden, Waschen, Föhnen & Stylen      €23,00
+    3. Komplettservice                          €40,00
+    4. Caballero Paket           [FEATURED]     €50,00
+    5. Moderasur                                €15,00
+    6. Komplettrasur                            €9,00
+    7. Maschinenhaarschnitt                     €15,00
+    8. Herren Waxing / Augenbrauen              ab €5,00
+
+  Journey:
+    01 Refreshment   — A coffee or water on arrival. Take a breath…
+    02 Guaranteed Service — Professional cuts, attention to detail…
+    03 The Finish    — A signature styling product finish…
+
+  Hours:  Mo–Fr 09:00–19:00 | Sa 09:00–18:00 | So geschlossen
+  Address: Hausfeldstraße 199/1D, 1220 Wien, Österreich
+  Phone:   +43 670 1953731
+  Email:   info@caballerovie.com
+  IG:      https://instagram.com/caballero_barbershop_vienna
+  TikTok:  https://tiktok.com/@caballero_barbershop
+
+
+==============================================================================
+6. BILINGUAL EN/DE TOGGLE
+==============================================================================
+
+Rule the owner gave: "the website should be in english and german but the
+slogans stay in english". Slogans always English in both languages.
+
+Mechanism (no library):
+  - data-i18n="<dotted.key>" attributes on every translatable element
+  - I18N = { en: {...}, de: {...} } dictionary in <script> inside index.html
+  - applyLang(lang) iterates [data-i18n] and sets textContent from dict
+  - localStorage.setItem('cb-lang', lang) for persistence
+  - Initial language: localStorage > navigator.language ('de-…' → 'de') > 'en'
+  - assets/site.js dispatches CustomEvent('cb-content-rendered') after CMS
+    render so applyLang re-runs on re-rendered nodes.
+
+Keys (full list — replicate exactly):
+
+  NAV:
+    nav.home / nav.services / nav.lookbook / nav.shop / nav.about /
+    nav.contact / nav.book
+
+  MARQUEE:
+    marquee.appts  ("OPEN APPOINTMENTS · MON–SAT" / "OFFENE TERMINE · MO–SA")
+
+  HERO:
+    hero.cta ("Book your appointment" / "Buche deinen Termin")
+    hero.cta2 ("View Services" / "Leistungen ansehen")
+    hero.stat1 / hero.stat2 / hero.stat3
+
+  SERVICES:
+    services.eyebrow / services.intro / services.book / services.note
+
+  JOURNEY:
+    journey.eyebrow / journey.t1..3 / journey.d1..3
+
+  LOOKBOOK:
+    lookbook.eyebrow / lookbook.intro /
+    lookbook.fAll / lookbook.fCuts / lookbook.fBeard / lookbook.fShop
+
+  SHOP:
+    shop.eyebrow / shop.body1 / shop.body2 / shop.tag1..4
+
+  ABOUT:
+    about.eyebrow / about.p1 / about.p2 / about.cta
+
+  STATS:
+    stats.s1..4
+
+  CONTACT:
+    contact.eyebrow / contact.hoursTitle / contact.addrTitle /
+    contact.bookTitle / contact.h1d / contact.h2d / contact.h3d / contact.h3t /
+    contact.country / contact.routeBtn / contact.bookCopy / contact.callBtn
+
+  FOOTER:
+    footer.legal / footer.imprint / footer.privacy / footer.terms
+
+ENGLISH SLOGANS (do NOT translate, do NOT add data-i18n on these):
+  STAY FRESH · STAY CABALLERO
+  CRAFT · CUT · CARE
+  YOUR HAIR. OUR MASTERPIECE.
+  Stay fresh, stay Caballero.
+  A QUIET ROOM. A SHARP LINE.
+  GREEN GLOWS. CUTS HOLD. YOU'RE HOME.
+  Walk in. Sit down. Walk out fresh.
+  Section headings: SERVICES, YOUR JOURNEY, LOOKBOOK, FIND US
+  Brand mark: C/B  +  CABALLERO
+
+
+==============================================================================
+7. INTERACTIONS / JAVASCRIPT
+==============================================================================
+
+All vanilla JS, defined inline in index.html or in assets/site.js.
+
+7.1  STICKY HEADER  — adds bg-ink/85 backdrop-blur and border-bottom after
+     scrollY > 20. Removes top-7 offset so the marquee bar slides under it.
+
+7.2  HERO PARALLAX  — within the first viewport, hero.style.backgroundPosition
+     = `center ${scrollY * 0.35}px`.
+
+7.3  REVEAL ON SCROLL  — IntersectionObserver(threshold 0.12). Adds .is-visible.
+     .reveal: translateY(22px) → 0 over .9s.
+     .reveal-stagger: children get incremental transition-delay (.05s steps).
+
+7.4  CURSOR SPOTLIGHT  — fixed full-viewport div whose background is a 280px
+     radial-gradient at (--mx,--my) of rgba(52,245,163,.10).
+     pointermove listener writes CSS vars.
+
+7.5  TILT CARDS  — on .tilt: pointermove reads bounding rect, rotates
+     perspective(800) rotateX(-py*4) rotateY(px*6) translateY(-3px).
+     pointerleave resets transform.
+
+7.6  COUNT-UP STATS  — IntersectionObserver(threshold 0.5). Animates over
+     1400ms with easeOutCubic. Numbers ≥1000 are toLocaleString('de-DE').
+
+7.7  LOOKBOOK FILTER  — buttons get .is-active; tiles whose data-cat !== filter
+     get display:none. Active chip gets background rgba(52,245,163,.15) and
+     text #c9ffe2 inline.
+
+7.8  LIGHTBOX  — refreshes the list from visible tiles, supports:
+       Click backdrop → close
+       Close button   → close
+       Prev/Next      → wrap around
+       Keyboard: Esc closes, ArrowLeft/Right step
+     body.menu-open while open (locks page scroll).
+
+7.9  MOBILE MENU  — burger toggles #mobile-menu .hidden and body.menu-open.
+     Any link click inside closes the menu.
+
+7.10 LANGUAGE TOGGLE  — see Section 6.
+
+7.11 ACCESSIBILITY  — @media (prefers-reduced-motion: reduce):
+       Stops marquee, flicker, glow-pulse, floaty animations.
+       Forces all .reveal/.reveal-stagger children to opacity:1 transform:none.
+
+
+==============================================================================
+8. CMS — admin/index.html + admin/config.yml
+==============================================================================
+
+admin/index.html is the minimal Decap shell:
+
+  <!doctype html>
+  <html><head>
+    <meta charset="utf-8"/>
+    <title>Caballero Admin</title>
+  </head><body>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  </body></html>
+
+admin/config.yml:
+  - backend: git-gateway on branch main
+  - local_backend: true (lets `npx decap-server` write to disk in dev)
+  - media_folder: uploads ; public_folder: /uploads
+  - One collection "site" → one file "content/site.json"
+  - Field types per Section 5 schema. The "lookbook" entry uses widget:select
+    with options ["cuts","beard","shop"] for category.
+
+How to run locally:
+  Terminal 1:   python3 -m http.server 8765
+  Terminal 2:   npx decap-server
+  Browser:      http://localhost:8765/admin/
+
+How to enable production editing:
+  Netlify dashboard → Identity → Enable → Services → Enable Git Gateway
+  → Invite users → user accepts → can edit at /admin/.
+
+
+==============================================================================
+9. LEGAL PAGES
+==============================================================================
+
+Three separate, full-width HTML pages at the project root. They share a
+small stylesheet (assets/legal.css) that matches the neon/teal theme but is
+visually quieter (no marquee, no spotlight, no tilt).
+
+  /impressum.html     Verantwortlich, contact, UID, Haftung, Urheberrecht
+  /datenschutz.html   Full GDPR-style policy: data types, purposes, legal
+                      bases, cookies, Google Analytics/Maps/Fonts, Facebook
+                      Pixel, Instagram, Snapchat, Newsletter via Shopify
+  /agb.html           Numbered 1–11 with TOC at top: Geltungsbereich →
+                      Schlussbestimmungen
+
+Source of truth for content: copied VERBATIM from the old Shopify site:
+  https://caballerovie.com/pages/agbs
+  https://caballerovie.com/pages/datenschutz
+  https://caballerovie.com/pages/impressum
+
+Header on each page: sticky, C/B logo on left, "← Zur Startseite" on right.
+Hero band: eyebrow "Rechtliches", page title in Bebas Neue with one neon
+syllable. Hairline below. Footer: Home / Impressum / Datenschutz / AGB links.
+
+These pages are German-only. They are NOT bilingual — German legal text is
+the binding version in Austria/EU.
+
+
+==============================================================================
+10. SEO / SOCIAL / META
+==============================================================================
+
+In <head>:
+  - <title>Caballero Barbershop — Wien 1220</title>
+  - <meta name="description" content="Caballero Barbershop in Wien Donaustadt.
+      Klassische und moderne Herrenschnitte, Bartpflege und Styling. Stay fresh,
+      stay Caballero." />
+  - Open Graph: og:title, og:description, og:type=website,
+      og:image=/Pics/WhatsApp%20Image%202026-05-12%20at%2007.39.22.jpeg
+  - Favicon: inline SVG data-URI of a black square with neon "C/B" centered
+      (matches the brand mark, no external file).
+
+
+==============================================================================
+11. PLANNED / OPEN FOLLOW-UPS
+==============================================================================
+
+  - TRIMLY INTEGRATION
+      Appointments are managed in-shop via Trimly POS. Replace the "call /
+      email" booking section with either:
+        (a) embedded iframe to the shop's Trimly public booking page, or
+        (b) external link in btn-neon that opens Trimly in a new tab.
+      The owner still has to retrieve the booking URL / embed snippet from
+      the Trimly dashboard (Settings → Online Booking → Share).
+
+  - DOMAIN: site has no custom domain yet. Deploys go to a Netlify
+      *.netlify.app subdomain. Free; no purchase needed.
+
+  - HERO IMAGE OVERRIDE: an entry in content/site.json
+      ("heroImage": "/uploads/...") will override the default Pics/ hero.
+      Currently set to a /uploads/ value uploaded via CMS.
+
+
+==============================================================================
+12. BUILD ORDER (recommended)
+==============================================================================
+
+A new AI rebuilding this from scratch should work in this order:
+
+  Step 1  — File scaffold + Tailwind CDN + fonts + custom CSS variables
+  Step 2  — Header (sticky, flicker C/B, nav, lang switch, mobile drawer)
+  Step 3  — Top marquee bar
+  Step 4  — Hero with parallax + flicker headline + count-ups
+  Step 5  — Ambience marquee (infinite horizontal scroll)
+  Step 6  — Services grid with tilt + featured glow-pulse
+  Step 7  — Journey 3-step
+  Step 8  — Lookbook + filter + lightbox
+  Step 9  — Shop section split layout
+  Step 10 — About split
+  Step 11 — Stats band with gradient-clipped numerals
+  Step 12 — Contact 3-col + booking card
+  Step 13 — Footer with hue-rotated map
+  Step 14 — Lightbox + back-to-top
+  Step 15 — content/site.json + assets/site.js render layer
+  Step 16 — Bilingual EN/DE toggle (data-i18n + applyLang)
+  Step 17 — admin/index.html + admin/config.yml (Decap CMS)
+  Step 18 — Legal pages (assets/legal.css + 3 HTML files, copy text verbatim)
+  Step 19 — Verify in browser via `python3 -m http.server 8765`. Check:
+              hero parallax, flicker, marquee loop, lookbook filter+lightbox,
+              language toggle persists across reload, mobile breakpoints,
+              all images return HTTP 200 (parens-and-spaces filenames).
+
+
+==============================================================================
+13. NON-NEGOTIABLES (RULES THAT MATTER)
+==============================================================================
+
+  - Palette is neon-green + teal + ink. Never gold, never brown, never
+    "dark luxury beige." The shop's neon sign is what people remember.
+  - Slogans stay English in both languages.
+  - The German legal pages stay German (legal requirement).
+  - The C/B mark and CABALLERO display headings flicker. That subtle
+    irregularity is the brand.
+  - Photos are real. Don't replace Pics/ with Unsplash placeholders unless
+    Pics/ is missing.
+  - Default to motion-respecting: every animation must yield to
+    prefers-reduced-motion: reduce.
+  - All booking actions land at #book (anchor), tel:, or — once configured —
+    the Trimly booking URL. Never a fake form that goes nowhere.
+
+==============================================================================
+END OF SPEC
+==============================================================================

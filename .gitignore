@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Editor / OS
+*.swp
+*~
+
+# Worktree workspaces (per superpowers convention)
+.worktrees/

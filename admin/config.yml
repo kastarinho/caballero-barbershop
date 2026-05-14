@@ -82,10 +82,16 @@ collections:
           - label: "Lookbook"
             name: "lookbook"
             widget: "list"
-            summary: "{{fields.caption}}"
+            summary: "{{fields.caption}} ({{fields.category}})"
             fields:
               - { label: "Image", name: "image", widget: "image" }
               - { label: "Caption", name: "caption", widget: "string", required: false }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                default: "cuts"
+                options: ["cuts", "beard", "shop"]
+                hint: "Used for the lookbook filter chips."
 
           # ---- Opening hours ----
           - label: "Opening Hours"
@@ -102,3 +108,18 @@ collections:
           - { label: "Email", name: "email", widget: "string", default: "info@caballerovie.com" }
           - { label: "Instagram URL", name: "instagram", widget: "string", default: "https://instagram.com/caballero_barbershop_vienna" }
           - { label: "TikTok URL", name: "tiktok", widget: "string", default: "https://tiktok.com/@caballero_barbershop" }
+
+          # ---- Integrations: embeds pasted from third-party dashboards ----
+          - label: "Google Reviews Embed (Elfsight)"
+            name: "googleReviewsEmbed"
+            widget: "text"
+            required: false
+            default: ""
+            hint: "Paste the full HTML snippet from Elfsight → Install widget → Copy code. Leave blank to hide the reviews section."
+
+          - label: "Booking Widget Embed (Fresha)"
+            name: "bookingEmbed"
+            widget: "text"
+            required: false
+            default: ""
+            hint: "Paste the full HTML snippet from Fresha → Settings → Online Booking → Widget. Leave blank to show the phone/email fallback only."
