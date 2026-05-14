@@ -117,9 +117,9 @@ collections:
             default: ""
             hint: "Paste the full HTML snippet from Elfsight → Install widget → Copy code. Leave blank to hide the reviews section."
 
-          - label: "Booking Widget Embed (Fresha)"
+          - label: "Booking Widget Embed (Square Appointments)"
             name: "bookingEmbed"
             widget: "text"
             required: false
             default: ""
-            hint: "Paste the full HTML snippet from Fresha → Settings → Online Booking → Widget. Leave blank to show the phone/email fallback only."
+            hint: "Paste the full HTML snippet from Square Dashboard → Online → Online Booking Site → Embed widget. Leave blank to show the phone/email fallback only."
