@@ -174,6 +174,26 @@
     }
   }
 
+  // ----- Booking widget embed (Fresha) -----------------------------------
+  // Injects the Fresha widget HTML into #booking-widget and reveals it.
+  // The fallback phone/email block below stays visible regardless.
+  if (data.bookingEmbed && data.bookingEmbed.trim()) {
+    const widget = document.getElementById('booking-widget');
+    if (widget) {
+      widget.innerHTML = data.bookingEmbed;
+      widget.classList.remove('hidden');
+      // Re-execute any <script> tags the snippet contains. innerHTML does
+      // not run them, so we clone them as fresh script elements which the
+      // browser will execute on insertion. Fresha's snippet contains one.
+      widget.querySelectorAll('script').forEach(oldScript => {
+        const s = document.createElement('script');
+        for (const attr of oldScript.attributes) s.setAttribute(attr.name, attr.value);
+        s.text = oldScript.textContent;
+        oldScript.parentNode.replaceChild(s, oldScript);
+      });
+    }
+  }
+
   // Notify i18n layer so it can re-translate any nodes we just rendered.
   document.dispatchEvent(new CustomEvent('cb-content-rendered'));
 
